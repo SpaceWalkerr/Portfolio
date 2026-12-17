@@ -17,6 +17,14 @@ export interface Correction {
 
 export const editions: Edition[] = [
   {
+    date: '2026-12-17',
+    headline: 'Why I wrote Unscrolled',
+    items: [
+      'A new Op-Ed, “I Spent Six Years Losing to My Phone. So I Wrote the Book I Needed at Thirteen.”, tells the story behind Unscrolled and links to every edition on Amazon.',
+      'The Op-Ed has a new Books filter, and links in articles are now clickable.',
+    ],
+  },
+  {
     date: '2026-11-15',
     headline: 'Every book gets its own page',
     items: [

@@ -14,6 +14,87 @@ export interface Post {
 
 const rawPosts: Omit<Post, 'readTime'>[] = [
   {
+    slug: 'why-i-wrote-unscrolled',
+    title: 'I Spent Six Years Losing to My Phone. So I Wrote the Book I Needed at Thirteen.',
+    excerpt:
+      'A free Jio SIM in Class 7, a lockdown binge that cost me JEE, and a heartbreak at SRM. Why I wrote Unscrolled, and what is inside it.',
+    content: `In September 2016, I was in Class 7 in Kishanganj, a small town in the north-east corner of Bihar.
+
+That month, a new telecom company launched with an offer that sounded like a scam: free calls and free 4G data, every day, for months. People queued outside the mobile shop near our market holding photocopies of their Aadhaar cards. My family got a SIM too.
+
+Before that, data was something you rationed. A 1GB pack lasted a month if you were careful, and you were careful.
+
+The first night with the new SIM, I watched videos until 2 a.m. Nobody stopped me, because nobody knew there was anything to stop.
+
+## The three times my phone won
+
+Looking back, I can point to three moments where my phone took something I couldn't get back.
+
+The first was that free SIM. It didn't just eat my evenings. It changed what I thought about. Suddenly I was comparing my life in Kishanganj with people in Mumbai, Bangalore and Los Angeles, and I wanted the next video more than anything around me.
+
+The second was the lockdown. In March 2020, I had just finished my Class 10 board exams and scored 93.6 percent. The plan was simple and, in my family, almost sacred: Delhi for Class 11 and 12, serious JEE preparation, a top engineering college. Then the world shut down, I found Dark, and the screen filled every gap in my day until there were no gaps left. That year cost me JEE.
+
+The third was heartbreak. When I started my B.Tech at SRM in 2023, I made one person my whole world. When that ended, I handed what was left of my attention to a screen. It wasn't a dramatic month. Nobody shouted and nothing exploded. But it was the month I understood that I wasn't using my phone. I was using it to run away.
+
+## The thing nobody told me
+
+What changed everything wasn't a detox, an app blocker or a burst of willpower. It was understanding how the other side works.
+
+Today I'm a full-stack and AI engineer. I've shipped more than twenty web and AI products, and I studied Human–Computer Interaction deeply enough to earn an NPTEL gold medal in it. I know how software is designed to hold attention, because that's part of the job.
+
+Once you see the machinery, the shame goes away. You realise you were never in a fair fight. Some of the most powerful companies on earth compete every day for your attention, and they are very good at winning.
+
+That's the line on the back of my book: you are not lazy. You are outgunned.
+
+## So I wrote Unscrolled
+
+Unscrolled: Reclaim Your Focus, Time and Ambition in a World Built to Distract You is the book I wish someone had handed me at thirteen, the night I watched videos until 2 a.m.
+
+It's practical and kind. It won't tell you to throw your phone in a river or feel guilty about using it. Phones aren't going anywhere, and neither is the work, study and connection that happens on them. Instead, it shows you how to take your attention back. You'll learn:
+
+- Why your phone is so hard to put down, and why willpower alone keeps failing
+- How to redesign your phone in a single evening, so it stops working against you
+- How to train deep focus like a muscle, starting smaller than feels reasonable
+- Why boredom is a secret source of ideas and calm, not something to escape
+- How to stop escaping your life and build one you actually want to stay in
+
+Every chapter ends with a simple exercise, and the book finishes with a 30-day plan that ties it all together. You don't just read about focus, you practise it.
+
+## One idea to try tonight
+
+One lesson from the book you can use right now: distance beats willpower.
+
+You don't beat a habit by resisting it a hundred times a day. You beat it by making it slightly harder to reach. Tonight, try charging your phone outside your bedroom, or at least across the room.
+
+You'll notice the urge to grab it. That's fine. The urge isn't the problem; reaching for the phone without thinking is. Distance gives you the half-second you need to choose.
+
+Start with your nights. The rest of the book is about getting back your days.
+
+## Who this book is for
+
+- **Students**: whose study hours keep dissolving into reels, especially anyone preparing for a big exam with the phone right there.
+- **Professionals**: whose best thinking time gets cut into fragments by notifications.
+- **Makers and creators**: who know they're capable of more and want their ambition back.
+- **Anyone**: who has picked up their phone, looked at it, and couldn't remember why.
+
+If your mornings disappear into the feed and your evenings vanish into reels, this book was written for you.
+
+## Get the book
+
+Unscrolled is on Amazon in three formats:
+
+- **Kindle**: https://www.amazon.in/dp/B0HQ61YYC4
+- **Paperback (164 pages)**: https://www.amazon.com/dp/B0HQ78LZQZ
+- **Hardcover**: https://www.amazon.com/dp/B0HQGV36NW
+
+If it helps you, even with one chapter or one exercise, a short review on Amazon helps other people find it. For an independent author, that means more than you'd think.
+
+I lost six years to a screen before I understood what was happening. You don't have to. Your attention is your life. Take it back.`,
+    date: '2026-12-17',
+    category: 'Books',
+    tags: ['Unscrolled', 'Digital Wellbeing', 'Focus', 'Phone Addiction', 'Books'],
+  },
+  {
     slug: 'building-cardbridge',
     title: 'Building CardBridge: An Escrow-Powered Card Discount Marketplace',
     excerpt:
@@ -257,6 +338,7 @@ export const postCategories = [
   'AI',
   'Web',
   'Design',
+  'Books',
 ];
 
 export const getPostBySlug = (slug: string): Post | undefined =>

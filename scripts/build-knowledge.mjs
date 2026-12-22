@@ -47,10 +47,6 @@ You will learn: ${d.book.learn.join('; ')}. Also: ${d.book.features.join('; ')}.
 First line: "${d.novel.tagline}" ${d.novel.blurb.join(' ')}
 ${d.novel.authorNote}`,
 
-  `# Services — hiring Suraj
-Fixed-scope jobs ordered through Fiverr (${d.PROFILES.fiverr}); for bigger work, email surajnandan78@gmail.com. Prices in USD for the Basic / Standard / Premium tiers, as shown on the site.\n` +
-    d.services.map((s) => `- ${s.title}: ${s.blurb} ($${s.tiers.join(' / $')})`).join('\n'),
-
   `# Guides and tools (Gumroad store: ${d.PROFILES.gumroad})\n` +
     d.guides.map((g) => `- ${g.title} — ${g.price}, ${g.format}. ${g.blurb} ${g.url}`).join('\n'),
 

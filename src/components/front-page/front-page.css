@@ -1,0 +1,285 @@
+/* The width axis of Archivo, for headlines that fill their measure. Same family file as the rest
+   of the site, registered under its own name so nothing else changes. */
+@font-face {
+  font-family: 'Archivo Press';
+  font-style: normal;
+  /* Held back rather than swapped: the fallback is far wider and would run off the screen */
+  font-display: block;
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  src: url('@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2') format('woff2-variations');
+}
+
+:root,
+[data-theme='day'] {
+  --fp-table: #f04d2d;
+  --fp-name: #17171a;
+  --fp-text: #17171a;
+  --fp-on: #f6f1e4;
+}
+[data-theme='night'] {
+  --fp-table: #bb3019;
+  --fp-name: #141416;
+  --fp-text: #fbf4e6;
+  --fp-on: #17171a;
+}
+[data-theme='sepia'] {
+  --fp-table: #dfb06f;
+  --fp-name: #4c3a2d;
+  --fp-text: #3a2b20;
+  --fp-on: #f8f2e4;
+}
+
+.fp-track {
+  position: relative;
+  height: 290vh;
+  background: var(--fp-table);
+}
+
+.fp-stage {
+  --fp-gone: 0;
+  /* Sizes below use cqw, not vw, so a visible scrollbar never pushes the name off the edge */
+  container-type: inline-size;
+  position: sticky;
+  top: 0;
+  /* The spare pixels cover the seam that fractional scroll positions leave at the bottom */
+  height: calc(100vh + 2px);
+  height: calc(100svh + 2px);
+  overflow: hidden;
+  background: var(--fp-table);
+  color: var(--fp-text);
+}
+
+.fp-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y;
+}
+
+.fp-name {
+  position: absolute;
+  inset-inline: 0;
+  top: 5.25rem;
+  text-align: center;
+  white-space: nowrap;
+  font-family: 'Archivo Press', 'Archivo Variable', 'Arial Narrow', sans-serif;
+  font-weight: 900;
+  font-stretch: 75%;
+  font-size: 15.05cqw;
+  line-height: 0.74;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: var(--fp-name);
+  user-select: none;
+}
+
+/* Where the paper lands. The scene reads this box, so the layout stays in CSS. */
+.fp-slot {
+  position: absolute;
+  left: 50%;
+  top: calc(5.25rem + 11.2cqw);
+  --fp-room: calc((100svh - 5.25rem - 11.2cqw - 1.75rem) * 1.21);
+  width: min(46cqw, var(--fp-room));
+  aspect-ratio: 1500 / 1240;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.fp-side {
+  position: absolute;
+  bottom: 2.75rem;
+  width: min(17rem, 18.5cqw);
+  opacity: calc(1 - var(--fp-gone));
+}
+.fp-pitch {
+  left: 2.25rem;
+  width: min(18rem, 20.5cqw);
+}
+.fp-edition {
+  right: 2.25rem;
+}
+[data-opened] .fp-side {
+  visibility: hidden;
+}
+
+.fp-lead {
+  font-family: 'Archivo Variable', sans-serif;
+  font-weight: 700;
+  font-size: 1.375rem;
+  line-height: 1.18;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+.fp-note {
+  margin-top: 0.5rem;
+  font-weight: 500;
+  font-family: 'Archivo Variable', sans-serif;
+  font-size: 1rem;
+  line-height: 1.4;
+  letter-spacing: 0;
+  text-wrap: pretty;
+}
+.fp-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.625rem 1rem;
+  margin-top: 1.25rem;
+}
+
+.fp-button {
+  display: inline-flex;
+  min-height: 2.875rem;
+  align-items: center;
+  gap: 0.5rem;
+  border: 2px solid var(--fp-text);
+  background: var(--fp-text);
+  padding: 0 1.125rem;
+  font-family: 'Archivo Variable', sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--fp-on);
+  transition: transform 0.18s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.18s, color 0.18s;
+}
+@media (hover: hover) {
+  .fp-button:hover {
+    transform: translateY(-2px);
+  }
+}
+.fp-button:active {
+  transform: scale(0.97);
+}
+.fp-link {
+  display: inline-flex;
+  min-height: 2.875rem;
+  align-items: center;
+  gap: 0.25rem;
+  font-family: 'Archivo Variable', sans-serif;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+.fp-stage a:focus-visible,
+.fp-stage button:focus-visible {
+  outline: 3px solid var(--fp-text);
+  outline-offset: 3px;
+  box-shadow: none;
+}
+
+/* Clear of the buttons on both sides, however the pile lands */
+@media (min-width: 1200px) {
+  .fp-slot {
+    width: min(50cqw, 100cqw - 46rem, var(--fp-room));
+  }
+}
+
+/* Only used where the browser has no WebGL */
+.fp-flat {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-1.7deg);
+  box-shadow: 0 1.25rem 2.5rem rgb(0 0 0 / 0.35);
+}
+
+/* Upright tablets have height to spare, so the paper takes the width */
+@media (min-width: 768px) and (max-aspect-ratio: 1/1) {
+  .fp-slot {
+    width: min(84cqw, calc((100svh - 5.25rem - 11.2cqw - 16rem) * 1.21));
+  }
+  .fp-side {
+    width: 40cqw;
+  }
+  .fp-pitch {
+    bottom: 2.75rem;
+  }
+}
+
+/* Phones: name on two lines, then the paper, then the pitch */
+@media (max-width: 767px) {
+  .fp-track {
+    height: 215vh;
+  }
+  .fp-name {
+    top: 5rem;
+    font-stretch: 100%;
+    font-size: 25.4cqw;
+    line-height: 0.76;
+  }
+  .fp-name span {
+    display: block;
+  }
+  .fp-name span:last-child {
+    font-stretch: 76%;
+  }
+  .fp-slot {
+    top: calc(5rem + 37.5cqw);
+    bottom: auto;
+    width: min(88cqw, calc((100svh - 5rem - 37.5cqw - 10rem) * 0.99));
+    aspect-ratio: 1000 / 1010;
+  }
+  .fp-side,
+  .fp-pitch {
+    width: auto;
+  }
+  .fp-pitch {
+    inset-inline: 1.25rem;
+    bottom: 1.25rem;
+  }
+  .fp-lead {
+    font-size: 1.1875rem;
+  }
+  .fp-actions {
+    margin-top: 0.875rem;
+  }
+  .fp-button {
+    padding: 0 0.875rem;
+  }
+  /* Only the button stays, in line with "See the work"; the story is still announced */
+  .fp-edition {
+    right: 1.25rem;
+    bottom: 1.25rem;
+  }
+  .fp-edition .fp-actions {
+    margin-top: 0;
+  }
+  .fp-edition .fp-link {
+    display: none;
+  }
+  .fp-story,
+  .fp-long {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fp-track {
+    height: auto;
+  }
+  .fp-stage {
+    position: relative;
+  }
+}
+.fp-track.fp-still {
+  height: auto;
+}
+.fp-still .fp-stage {
+  position: relative;
+}
+
+@media print {
+  .fp-track {
+    height: auto;
+  }
+  .fp-canvas,
+  .fp-side {
+    display: none;
+  }
+}

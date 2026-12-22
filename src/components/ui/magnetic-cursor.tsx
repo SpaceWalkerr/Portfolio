@@ -57,7 +57,7 @@ const MagneticCursor = () => {
       // Dot: tight, near-instant tracking.
       dot.style.transform = `translate3d(${pointer.x - 3}px, ${pointer.y - 3}px, 0)`;
 
-      if (hoveredEl && !hoveredEl.isConnected) hoveredEl = null;
+      if (hoveredEl && (!hoveredEl.isConnected || getComputedStyle(hoveredEl).visibility === 'hidden')) hoveredEl = null;
       const rect = hoveredEl ? hoveredEl.getBoundingClientRect() : null;
 
       if (rect) {

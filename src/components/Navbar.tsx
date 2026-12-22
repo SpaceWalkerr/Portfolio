@@ -84,7 +84,7 @@ const Navbar = ({ theme, onSetTheme }: NavbarProps) => {
         transition={{ duration: 0.3, ease: 'easeOut' }}
         aria-label="Primary"
         className={`fixed left-0 right-0 top-0 z-50 transition-colors duration-500 ${
-          solid ? 'border-b border-ink bg-paper/95 backdrop-blur-md' : 'border-b border-transparent bg-transparent'
+          solid ? 'border-b border-ink bg-paper' : 'border-b border-transparent bg-transparent'
         }`}
       >
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-5 sm:h-20 sm:px-8 lg:px-12">
@@ -133,7 +133,9 @@ const Navbar = ({ theme, onSetTheme }: NavbarProps) => {
               type="button"
               onClick={openCommandPalette}
               aria-label="Open command palette"
-              className="flex items-center gap-1.5 border border-ink/30 px-3 py-2 font-monopress text-[9px] uppercase tracking-[0.12em] text-ink-mute transition-colors hover:border-ink hover:text-ink"
+              className={`flex items-center gap-1.5 border px-3 py-2 font-monopress text-[9px] uppercase tracking-[0.12em] transition-colors hover:border-ink hover:text-ink ${
+                solid ? 'border-ink/30 text-ink-mute' : 'border-ink text-ink'
+              }`}
             >
               <Search size={13} />
               <kbd className="font-monopress">⌘K</kbd>
@@ -146,7 +148,9 @@ const Navbar = ({ theme, onSetTheme }: NavbarProps) => {
                 aria-label={`Theme: ${current.label}`}
                 aria-haspopup="menu"
                 aria-expanded={themeDropdownOpen}
-                className="flex items-center gap-1.5 border border-ink/30 px-3 py-2 text-ink-mute transition-colors hover:border-ink hover:text-ink"
+                className={`flex items-center gap-1.5 border px-3 py-2 transition-colors hover:border-ink hover:text-ink ${
+                  solid ? 'border-ink/30 text-ink-mute' : 'border-ink text-ink'
+                }`}
               >
                 <current.Icon size={14} />
                 <ChevronDown
@@ -201,7 +205,9 @@ const Navbar = ({ theme, onSetTheme }: NavbarProps) => {
           {/* Mobile / tablet menu button */}
           <button
             type="button"
-            className="border border-ink/40 bg-paper-bright/70 p-2.5 text-ink transition-colors hover:border-oxblood hover:text-oxblood xl:hidden"
+            className={`border p-2.5 text-ink transition-colors hover:border-oxblood hover:text-oxblood xl:hidden ${
+              solid ? 'border-ink/40 bg-paper-bright/70' : 'border-ink'
+            }`}
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             aria-label={isMobileMenuOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={isMobileMenuOpen}

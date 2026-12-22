@@ -38,7 +38,6 @@ const routes = [
   '/book',
   '/books',
   '/books/above-the-clouds',
-  '/hire',
   '/changelog',
   ...slugsFrom('projects.ts').map((s) => `/projects/${s}`),
   ...slugsFrom('posts.ts').map((s) => `/blog/${s}`),
@@ -109,6 +108,10 @@ try {
 
   const snapshot = async (route, outFile) => {
     const page = await browser.newPage();
+    // Tells the front page to leave its canvas out of the saved HTML
+    await page.evaluateOnNewDocument(() => {
+      window.__prerender = true;
+    });
     try {
       await page.goto(ORIGIN + route, { waitUntil: 'networkidle2', timeout: 45_000 });
       await page.waitForSelector('#main-content h1', { timeout: 15_000 });

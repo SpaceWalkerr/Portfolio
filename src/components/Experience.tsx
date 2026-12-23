@@ -72,9 +72,9 @@ const ExperienceModal = ({
                     Platforms Built
                   </span>
                   <div className="flex flex-col gap-3">
-                    {experience.projectsBuilt.map((project) => (
+                    {experience.projectsBuilt.map((project) => project.url ? (
                       <a
-                        key={project.url}
+                        key={project.name}
                         href={project.url}
                         target="_blank"
                         rel="noopener noreferrer"
@@ -83,6 +83,10 @@ const ExperienceModal = ({
                         {project.name}
                         <ExternalLink className="h-4 w-4 transition-transform group-hover:-translate-y-[1px] group-hover:translate-x-[1px]" />
                       </a>
+                    ) : (
+                      <span key={project.name} className="w-fit border border-ink/20 px-4 py-2 font-editorial text-[15px] italic text-ink">
+                        {project.name}
+                      </span>
                     ))}
                   </div>
                 </div>
@@ -197,9 +201,9 @@ const Experience = () => {
                     Platforms Built
                   </span>
                   <div className="flex flex-wrap gap-4">
-                    {exp.projectsBuilt.map((project) => (
+                    {exp.projectsBuilt.map((project) => project.url ? (
                       <a
-                        key={project.url}
+                        key={project.name}
                         href={project.url}
                         target="_blank"
                         rel="noopener noreferrer"
@@ -209,6 +213,10 @@ const Experience = () => {
                         {project.name}
                         <ExternalLink className="h-3.5 w-3.5 transition-transform group-hover/link:-translate-y-[1px] group-hover/link:translate-x-[1px]" />
                       </a>
+                    ) : (
+                      <span key={project.name} className="font-editorial text-[15px] italic text-ink">
+                        {project.name}
+                      </span>
                     ))}
                   </div>
                 </div>

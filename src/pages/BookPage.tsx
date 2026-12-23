@@ -289,11 +289,11 @@ const BookPage = ({ b }: { b: Book }) => {
                   <li key={o.slug}>
                     <Link to={o.path} className="group flex gap-5">
                       <img
+                        loading="lazy"
                         src={withBase(o.cover)}
                         alt={`Cover of ${o.title} by ${o.author}`}
                         width={120}
                         height={192}
-                        loading="lazy"
                         decoding="async"
                         className="block h-auto w-24 shrink-0 border border-ink"
                       />

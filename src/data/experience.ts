@@ -7,7 +7,7 @@ export interface ExperienceData {
   description: string;
   highlights: string[];
   technologies: string[];
-  projectsBuilt?: { name: string; url: string }[];
+  projectsBuilt?: { name: string; url?: string }[];
   /** A verifiable document for this role — e.g. an experience/relieving certificate */
   credential?: { label: string; url: string };
   /** Long-form report — light markdown: "### " headings, [text](url) links, `code` */
@@ -47,7 +47,7 @@ Writing precise task descriptions and checking work against explicit criteria is
     description:
       'Engineered and deployed intelligent chatbot systems utilizing Retrieval-Augmented Generation (RAG) and developed full-stack web applications using Lovable AI.',
     highlights: [
-      'Engineered and deployed intelligent chatbot systems (gpt.srmup.in, ai.berrystenley.com) utilizing RAG for semantic context retrieval',
+      'Engineered and deployed intelligent chatbot systems (GPT SRMUP, ai.berrystenley.com) utilizing RAG for semantic context retrieval',
       'Implemented a robust document embedding pipeline and vector database storage',
       'Developed full-stack web applications including puja-path.com using Lovable AI, customizing frontend components and integrating Supabase',
       'Built an admin panel featuring Role-Based Access Control (RBAC), user management, and CRUD operations',
@@ -55,7 +55,7 @@ Writing precise task descriptions and checking work against explicit criteria is
     ],
     technologies: ['React', 'Node.js', 'Lovable AI', 'Supabase', 'RAG', 'Vector Databases', 'Payment Gateways'],
     projectsBuilt: [
-      { name: 'GPT SRMUP', url: 'https://gpt.srmup.in' },
+      { name: 'GPT SRMUP' },
       { name: 'AI Berry Stenley', url: 'https://ai.berrystenley.com' },
       { name: 'Puja Path', url: 'https://puja-path.com' },
     ],
@@ -67,7 +67,7 @@ Writing precise task descriptions and checking work against explicit criteria is
 
 ### RAG Architecture & Vector Search
 
-For [gpt.srmup.in](https://gpt.srmup.in) and [ai.berrystenley.com](https://ai.berrystenley.com), the biggest challenge was ensuring the AI consistently produced contextually accurate answers. I designed a Retrieval-Augmented Generation (RAG) pipeline where every user query passed through a retrieval layer first.
+For GPT SRMUP and [ai.berrystenley.com](https://ai.berrystenley.com), the biggest challenge was ensuring the AI consistently produced contextually accurate answers. I designed a Retrieval-Augmented Generation (RAG) pipeline where every user query passed through a retrieval layer first.
 
 I implemented a semantic chunking strategy, dividing documents (PDFs, DOCX, etc.) into overlapping chunks of 400–600 tokens to preserve context spanning multiple paragraphs. These were converted into vector embeddings using OpenAI and stored in PostgreSQL using the \`pgvector\` extension. At query time, I utilized an HNSW (Hierarchical Navigable Small World) index for near real-time nearest-neighbor lookup, combined with SQL metadata filtering (like department or category) to narrow down the search space before computing semantic similarity.
 
@@ -84,7 +84,6 @@ I also implemented background workers to synchronize payment statuses during gat
   {
     role: 'Full Stack Developer',
     company: 'Wealth Shala',
-    companyUrl: 'https://wealthshala.com',
     period: '2025 — Jan 2026',
     description:
       'Architected and developed a responsive financial literacy platform using React and TypeScript, integrating modern UI libraries and smooth animations. Successfully launched the platform to active users while maintaining high reliability and uptime through optimized deployment practices.',

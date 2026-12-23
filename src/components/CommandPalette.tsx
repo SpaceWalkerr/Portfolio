@@ -24,7 +24,6 @@ import {
   CornerDownLeft,
   Printer,
   BookOpen,
-  Handshake,
   PenLine,
   Feather,
 } from 'lucide-react';
@@ -55,7 +54,6 @@ const sectionIcons: Record<SectionId, typeof Home> = {
   experience: Briefcase,
   education: GraduationCap,
   projects: Newspaper,
-  services: Handshake,
   certifications: Award,
   blog: FileText,
   contact: Mail,
@@ -238,12 +236,6 @@ const CommandPalette = ({ theme, onSetTheme, defaultOpen = false }: CommandPalet
                     onSelect={() => run(() => window.open(PROFILES.medium, '_blank'))}
                   >
                     <MediumIcon size={14} /> Medium (essays) <ArrowUpRight size={12} className="ml-auto text-ink-faint" />
-                  </Item>
-                  <Item
-                    value="fiverr hire freelance gigs"
-                    onSelect={() => run(() => window.open(PROFILES.fiverr, '_blank'))}
-                  >
-                    <Handshake size={14} /> Fiverr (hire me) <ArrowUpRight size={12} className="ml-auto text-ink-faint" />
                   </Item>
                   <Item
                     value="gumroad guides shop store"

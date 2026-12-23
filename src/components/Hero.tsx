@@ -1,11 +1,5 @@
-import { PressHero } from '@/components/ui/press-hero';
+import FrontPage from './front-page/FrontPage';
 
-interface HeroProps {
-  introDone?: boolean;
-}
-
-const Hero = ({ introDone = true }: HeroProps) => {
-  return <PressHero introDone={introDone} />;
-};
+const Hero = () => <FrontPage />;
 
 export default Hero;

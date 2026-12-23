@@ -2,7 +2,7 @@
 
 > Suraj Nandan is a full-stack and AI engineer from Kishanganj, India. He builds reliable web products and grounded AI systems end to end with React, Node.js, TypeScript and PostgreSQL, and studies Computer Science at SRM Institute of Science and Technology, Delhi NCR Campus (class of 2027). His portfolio is surajnandan.in, published as "The Nandan Review".
 
-He is the Suraj Nandan with GitHub username SpaceWalkerr, LinkedIn /in/surajnandan and LeetCode SurajNandan (875+ problems solved). Contact: surajnandan78@gmail.com.
+He is the Suraj Nandan with GitHub username SpaceWalkerr, LinkedIn /in/surajnandan and LeetCode SurajNandan (940+ problems solved). Contact: surajnandan78@gmail.com.
 
 Recent: Campus Winner in ACG Pack A Pitch 2.0 (Technology & Engineering, 2026) with Aditya Idnani and Lavanya Saxena, for an AI-first pharmaceutical glass-vial inspection concept.
 
@@ -18,7 +18,6 @@ Recent: Campus Winner in ACG Pack A Pitch 2.0 (Technology & Engineering, 2026) w
 
 - [Unscrolled](https://surajnandan.in/book): "Reclaim Your Focus, Time and Ambition in a World Built to Distract You", a self-help book by Suraj Nandan about taking your attention back, now on Amazon (https://www.amazon.in/dp/B0HQ61YYC4).
 - [DEV articles](https://dev.to/suraj_nandan): honest notes from a student learning to build software, and "The Wire", a daily tech and security news desk written with AI and labelled as such.
-- [Hire Suraj](https://surajnandan.in/hire): fixed-scope freelance services with prices.
 - [Fiverr](https://www.fiverr.com/surajnandan7): freelance full-stack web apps, RAG chatbots, e-commerce stores and bug fixes.
 - [Gumroad](https://surajnandan.gumroad.com): short practical guides and tools for developers (deploy checklist, Git cheat sheet, interview checklist, resume pack, freelance tracker).
 - [YouTube](https://www.youtube.com/@surajnandan8283): short Hindi videos on festivals, rituals and the stories behind them.

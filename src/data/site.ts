@@ -47,7 +47,6 @@ export const sections = [
   { id: 'experience', label: 'Experience' },
   { id: 'education', label: 'Education' },
   { id: 'projects', label: 'Projects' },
-  { id: 'services', label: 'Hire' },
   // `navLabel` is the shorter text for the crowded desktop nav row; everywhere else uses `label`
   { id: 'certifications', label: 'Certifications', navLabel: 'Certs' },
   { id: 'blog', label: 'Blog' },

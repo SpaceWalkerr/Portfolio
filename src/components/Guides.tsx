@@ -33,11 +33,11 @@ const Guides = () => (
         >
           <div className="relative overflow-hidden border border-ink bg-paper-bright">
             <img
+              loading="lazy"
               src={withBase(g.image)}
               alt={`${g.title} — cover`}
               width={1000}
               height={563}
-              loading="lazy"
               decoding="async"
               className="block h-auto w-full transition-transform duration-500 group-hover:scale-[1.03]"
             />

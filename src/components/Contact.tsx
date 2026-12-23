@@ -225,7 +225,7 @@ const Contact = () => {
         >
           <div className="mb-8 flex items-end justify-between border-b border-ink pb-5">
             <div className="flex items-center gap-6">
-              <img src={withBase('/profile.webp')} alt="Suraj Nandan" width={96} height={112} loading="lazy" decoding="async" className="h-28 w-24 border border-ink object-cover shadow-sm" />
+              <img loading="lazy" src={withBase('/profile.webp')} alt="Suraj Nandan" width={96} height={112} decoding="async" className="h-28 w-24 border border-ink object-cover shadow-sm" />
               <span className="font-editorial text-3xl italic leading-none tracking-tight">To the Editor,</span>
             </div>
             <span className="font-monopress text-[9px] uppercase tracking-[0.16em] text-ink-mute">

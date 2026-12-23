@@ -68,11 +68,11 @@ const Cover = ({ b }: { b: BookData }) => (
   >
     <div className="relative">
       <img
+        loading="lazy"
         src={withBase(b.cover)}
         alt={`Cover of ${b.title}: ${b.subtitle}, by ${b.author}`}
         width={1000}
         height={1600}
-        loading="lazy"
         decoding="async"
         className="block h-auto w-full border border-ink"
         style={{ boxShadow: '10px 10px 0 0 var(--color-ink)' }}
@@ -117,11 +117,11 @@ const Wrap = ({ b, size }: { b: BookData; size: [number, number] }) => (
       aria-label={`Open the full-size paperback cover of ${b.title}`}
     >
       <img
+        loading="lazy"
         src={withBase(b.paperback)}
         alt={`The paperback of ${b.title}, laid flat: back cover with the blurb on the left, the spine in the middle and the front cover on the right`}
         width={size[0]}
         height={size[1]}
-        loading="lazy"
         decoding="async"
         className="block h-auto w-full border border-ink"
         style={{ boxShadow: '8px 8px 0 0 var(--color-ink)' }}

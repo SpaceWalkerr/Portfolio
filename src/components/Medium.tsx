@@ -104,11 +104,11 @@ const Medium = () => {
           {lead.cover && (
             <div className="overflow-hidden border border-ink bg-paper">
               <img
+                loading="lazy"
                 src={sized(lead.cover, 1400)}
                 alt=""
                 width={1400}
                 height={788}
-                loading="lazy"
                 decoding="async"
                 className="block aspect-[16/9] h-auto w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
               />
@@ -149,11 +149,11 @@ const Medium = () => {
               {s.cover && (
                 <div className="overflow-hidden border border-ink bg-paper">
                   <img
+                    loading="lazy"
                     src={sized(s.cover, 800)}
                     alt=""
                     width={800}
                     height={450}
-                    loading="lazy"
                     decoding="async"
                     className="block aspect-[16/9] h-auto w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
                   />

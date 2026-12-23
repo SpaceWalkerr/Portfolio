@@ -20,7 +20,6 @@ export async function loadData() {
     export { default as medium } from './src/data/medium.json';
     export { book, novel, books } from './src/data/book';
     export { bookJsonLd } from './src/lib/schema';
-    export { services } from './src/data/services';
     export { guides } from './src/data/guides';
     export { default as devto } from './src/data/devto.json';
     export { caseStudies } from './src/data/caseStudies';

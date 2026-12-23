@@ -80,12 +80,12 @@ const ProjectCard = ({ project, index, onSelect }: ProjectCardProps) => {
 
       <div className="relative mb-4 aspect-[4/3] overflow-hidden border border-ink">
         <img
+          loading="lazy"
           src={imgSrc}
           onError={() => {
             if (imgSrc !== project.fallbackImage) setImgSrc(project.fallbackImage);
           }}
           alt={`Screenshot of ${project.name}`}
-          loading="lazy"
           decoding="async"
           className="absolute inset-0 h-full w-full object-cover transition-all duration-500 group-hover:scale-105 [@media(hover:hover)]:grayscale [@media(hover:hover)]:group-hover:grayscale-0"
         />

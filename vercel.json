@@ -50,12 +50,12 @@
     }
   ],
   "rewrites": [
-    { "source": "/puzzle", "destination": "/index.html" },
-    { "source": "/book", "destination": "/index.html" },
-    { "source": "/books", "destination": "/index.html" },
-    { "source": "/books/:slug", "destination": "/index.html" },
-    { "source": "/changelog", "destination": "/index.html" },
-    { "source": "/projects/:slug", "destination": "/index.html" },
-    { "source": "/blog/:slug", "destination": "/index.html" }
+    { "source": "/puzzle", "destination": "/app.html" },
+    { "source": "/book", "destination": "/app.html" },
+    { "source": "/books", "destination": "/app.html" },
+    { "source": "/books/:slug", "destination": "/app.html" },
+    { "source": "/changelog", "destination": "/app.html" },
+    { "source": "/projects/:slug", "destination": "/app.html" },
+    { "source": "/blog/:slug", "destination": "/app.html" }
   ]
 }

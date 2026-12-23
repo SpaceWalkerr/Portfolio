@@ -178,11 +178,11 @@ const DevDesk = () => {
             {lead.cover && (
               <div className="overflow-hidden border border-ink bg-paper-bright">
                 <img
+                  loading="lazy"
                   src={lead.cover}
                   alt=""
                   width={1000}
                   height={420}
-                  loading="lazy"
                   decoding="async"
                   className="block aspect-[1000/420] h-auto w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                 />

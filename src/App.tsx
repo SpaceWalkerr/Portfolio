@@ -13,6 +13,8 @@ import { useIdle } from './hooks/useIdle';
 // Everything below the hero is code-split: the first paint only needs the
 // masthead, and the long-form copy (experience reports, articles, the
 // certificate archive) streams in right behind it.
+// In these sections write an <img>'s loading="lazy" before its src. React sets them in that order, and
+// while one section waits for another, a src set first makes Chrome fetch the picture straight away.
 import { book, novel } from './data/book';
 const About = lazy(() => import('./components/About'));
 const Book = lazy(() => import('./components/Book'));
@@ -37,8 +39,17 @@ const PuzzlePage = lazy(() => import('./pages/PuzzlePage'));
 const EasterEggs = lazy(() => import('./components/EasterEggs'));
 const AskEditor = lazy(() => import('./components/AskEditor'));
 
-/** Placeholder that holds roughly a section's height while its chunk loads. */
-const SectionFallback = () => <div className="min-h-screen bg-paper" aria-hidden="true" />;
+/**
+ * The home page arrives as finished HTML (scripts/prerender.mjs). React replaces it on mount, so the
+ * saved sections are kept here, before that happens, and stay on screen until the live ones load.
+ */
+const savedSections = document.getElementById('sections')?.innerHTML;
+const SectionFallback = () =>
+  savedSections ? (
+    <div id="sections" dangerouslySetInnerHTML={{ __html: savedSections }} />
+  ) : (
+    <div className="min-h-screen bg-paper" aria-hidden="true" />
+  );
 const PageFallback = () => <div className="min-h-screen bg-paper" aria-hidden="true" />;
 
 export type Theme = 'day' | 'night' | 'sepia';
@@ -63,19 +74,21 @@ const Home = () => {
     <>
       <Hero />
       <Suspense fallback={<SectionFallback />}>
-        <About />
-        <Book />
-        <DevDesk />
-        <Medium />
-        <Guides />
-        <Scoreboard />
-        <Skills />
-        <Experience />
-        <Education />
-        <Projects />
-        <Certifications />
-        <Blog />
-        <Contact />
+        <div id="sections">
+          <About />
+          <Book />
+          <DevDesk />
+          <Medium />
+          <Guides />
+          <Scoreboard />
+          <Skills />
+          <Experience />
+          <Education />
+          <Projects />
+          <Certifications />
+          <Blog />
+          <Contact />
+        </div>
       </Suspense>
     </>
   );

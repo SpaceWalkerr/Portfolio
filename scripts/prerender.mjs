@@ -8,9 +8,9 @@
  * resolved <title>, meta description, canonical, OG/Twitter tags and JSON-LD
  * from Seo.tsx — to dist/<route>/index.html. Also emits dist/404.html.
  *
- * The homepage is left as Vite built it: its static <head> in index.html is
- * already complete, and re-rendering over prerendered markup would double the
- * intro loading screen.
+ * The homepage is saved last, over dist/index.html. Vite's empty page is kept
+ * as dist/app.html, which vercel.json serves for any route that has no saved
+ * page, so an unknown address never shows the homepage's content.
  */
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
@@ -28,6 +28,16 @@ if (!fs.existsSync(path.join(distDir, 'index.html'))) {
   console.error('prerender: dist/index.html not found — run `vite build` first.');
   process.exit(1);
 }
+
+// Every route is rendered from Vite's empty page, without the front page's own font preload: that line
+// goes back into the homepage alone. A second run on the same dist starts from the same empty page.
+const shellFile = path.join(distDir, 'app.html');
+const indexFile = path.join(distDir, 'index.html');
+const homeOnly = /\s*<link[^>]*\bdata-home\b[^>]*>/;
+const built = fs.readFileSync(indexFile, 'utf8');
+const nameFont = built.match(homeOnly)?.[0] ?? '';
+if (!fs.existsSync(shellFile)) fs.writeFileSync(shellFile, built.replace(homeOnly, ''));
+fs.copyFileSync(shellFile, indexFile);
 
 const slugsFrom = (file) =>
   [...fs.readFileSync(path.join(root, 'src', 'data', file), 'utf8').matchAll(/slug:\s*'([^']+)'/g)].map(
@@ -102,9 +112,24 @@ try {
   if (!browser) {
     // Never block a deploy over SEO snapshots: the SPA still serves every route.
     console.warn('prerender: no browser available — skipping; routes fall back to the SPA shell.');
+    fs.writeFileSync(indexFile, built);
     server.kill();
     process.exit(0);
   }
+
+  /** Scroll to the end and back, so everything that waits to be seen (reveals, counters) has finished. */
+  const readThrough = async (page) => {
+    await page.waitForSelector('#contact', { timeout: 15_000 });
+    await page.evaluate(async () => {
+      for (let y = 0; y < document.body.scrollHeight; y += 400) {
+        window.scrollTo({ top: y, behavior: 'instant' });
+        await new Promise((r) => setTimeout(r, 60));
+      }
+    });
+    await wait(3000);
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+    await wait(500);
+  };
 
   const snapshot = async (route, outFile) => {
     const page = await browser.newPage();
@@ -116,7 +141,16 @@ try {
       await page.goto(ORIGIN + route, { waitUntil: 'networkidle2', timeout: 45_000 });
       await page.waitForSelector('#main-content h1', { timeout: 15_000 });
       await wait(300); // let Seo.tsx flush its <head> writes
-      const html = await page.content();
+      const isHome = route === '/';
+      if (isHome) await readThrough(page);
+      let html = await page.content();
+      // The home page's summary for crawlers without JavaScript: every saved page has its real text now
+      html = html.replace(/<noscript>[\s\S]*?<\/noscript>/g, '');
+      if (isHome) {
+        // The name's font goes first, so the lower sections' scripts must not be preloaded beside it
+        html = html.replace(/<link rel="modulepreload"[^>]*>/g, '');
+        html = html.replace(/<meta name="viewport"[^>]*>/, (tag) => tag + nameFont);
+      }
       if (!html.includes('<div id="root">') || html.length < 2000) {
         throw new Error(`suspicious output (${html.length} bytes)`);
       }
@@ -172,11 +206,13 @@ try {
     console.warn(`prerender: article cards skipped (${err.message.split('\n')[0]})`);
   }
 
-  console.log(`prerender: ${routes.length} routes + 404\n`);
+  console.log(`prerender: ${routes.length} routes + 404 + home\n`);
   for (const route of routes) {
     await snapshot(route, path.join(distDir, route, 'index.html'));
   }
   await snapshot('/this-page-does-not-exist', path.join(distDir, '404.html'));
+  // Last: from here on the preview server answers unknown addresses with the saved homepage
+  await snapshot('/', indexFile);
 
   await browser.close();
 } finally {

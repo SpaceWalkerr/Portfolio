@@ -3,6 +3,16 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- The saved HTML is the Day Edition; a visitor's own theme has to be set before it paints -->
+    <script>
+      try {
+        const theme = localStorage.getItem('press-theme');
+        if (theme === 'night' || theme === 'sepia') document.documentElement.dataset.theme = theme;
+      } catch {}
+    </script>
+    <!-- The name on the front page is the largest thing on it and waits for this font. Home page only:
+         scripts/prerender.mjs takes the line out of every other page -->
+    <link rel="preload" as="font" type="font/woff2" crossorigin data-home href="/node_modules/@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2" />
     <title>Suraj Nandan — Author of Above the Clouds &amp; Unscrolled | AI Engineer</title>
     <meta name="description" content="Suraj Nandan is the author of the novel Above the Clouds and the book Unscrolled, and a full-stack &amp; AI engineer from India. Books, projects and writing." />
     <meta name="author" content="Suraj Nandan" />

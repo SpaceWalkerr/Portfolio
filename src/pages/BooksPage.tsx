@@ -103,11 +103,11 @@ const BooksPage = () => {
               >
                 <Link to={b.path} className="mx-auto block w-full max-w-[220px] sm:mx-0">
                   <img
+                    loading={i === 0 ? 'eager' : 'lazy'}
                     src={withBase(b.cover)}
                     alt={`Cover of ${b.title}: ${b.subtitle}, by ${b.author}`}
                     width={1000}
                     height={1600}
-                    loading={i === 0 ? 'eager' : 'lazy'}
                     decoding="async"
                     className="block h-auto w-full border border-ink"
                     style={{ boxShadow: '8px 8px 0 0 var(--color-ink)' }}

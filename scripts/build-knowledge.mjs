@@ -27,7 +27,7 @@ Résumé (one page): surajnandan.in/Suraj_Resume.pdf`,
         (e) => `## ${e.role} — ${e.company}${e.period ? ` (${e.period})` : ''}${e.companyUrl ? ` · ${e.companyUrl}` : ''}
 ${e.description}
 Highlights: ${e.highlights.join('; ')}
-Technologies: ${e.technologies.join(', ')}${e.projectsBuilt ? `\nPlatforms built: ${e.projectsBuilt.map((p) => `${p.name} (${p.url})`).join(', ')}` : ''}
+Technologies: ${e.technologies.join(', ')}${e.projectsBuilt ? `\nPlatforms built: ${e.projectsBuilt.map((p) => (p.url ? `${p.name} (${p.url})` : p.name)).join(', ')}` : ''}
 Full report:
 ${strip(e.details)}`
       )

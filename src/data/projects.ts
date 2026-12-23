@@ -115,7 +115,6 @@ export const projects: Project[] = [
     description:
       'A full-stack Retrieval-Augmented Generation (RAG) helpdesk for colleges. Admins upload institutional documents that the backend extracts and chunks, while students and staff ask questions answered strictly from the uploaded data with source citations. Powered by Groq/OpenAI for answer generation with a retrieval layer that is upgradeable to pgvector.',
     tags: ['React', 'Vite', 'Node.js', 'Express', 'Supabase', 'RAG', 'Groq', 'OpenAI', 'Tailwind CSS'],
-    liveDemo: 'https://gpt.srmup.in/',
     github: 'https://github.com/SpaceWalkerr/Internal-Gpt.git',
     image: '/shots/internal-gpt.jpg',
     fallbackImage: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800&q=80&fm=webp',

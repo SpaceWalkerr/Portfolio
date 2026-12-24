@@ -33,24 +33,22 @@ export const ROLES = [
   { label: 'Essayist', to: 'medium' },
 ] as const;
 
-/** Home-page sections, in the order they appear on the page. */
+/**
+ * Home-page sections, in the order they appear on the page. The footer and the palette list them all;
+ * the menu shows only the five with `inMenu`. `under` is the menu link to mark while reading a section
+ * that has no link of its own.
+ */
 export const sections = [
   { id: 'home', label: 'Home' },
-  { id: 'about', label: 'About' },
-  { id: 'book', label: 'Book' },
-  { id: 'dev', label: 'DEV' },
-  // `inNav: false` keeps a section out of the (full) desktop nav row; the menu, footer and palette still list it
-  { id: 'medium', label: 'Medium', inNav: false },
+  { id: 'work', label: 'Work', inMenu: true },
+  { id: 'projects', label: 'More projects', under: 'work' },
+  { id: 'experience', label: 'Experience', under: 'work' },
+  { id: 'book', label: 'Books', inMenu: true },
+  { id: 'writing', label: 'Writing', inMenu: true },
+  { id: 'about', label: 'About', inMenu: true },
+  { id: 'certifications', label: 'Certificates', under: 'about' },
   { id: 'guides', label: 'Guides' },
-  { id: 'github', label: 'Stats' },
-  { id: 'skills', label: 'Skills' },
-  { id: 'experience', label: 'Experience' },
-  { id: 'education', label: 'Education' },
-  { id: 'projects', label: 'Projects' },
-  // `navLabel` is the shorter text for the crowded desktop nav row; everywhere else uses `label`
-  { id: 'certifications', label: 'Certifications', navLabel: 'Certs' },
-  { id: 'blog', label: 'Blog' },
-  { id: 'contact', label: 'Contact' },
+  { id: 'contact', label: 'Contact', inMenu: true },
 ] as const;
 
 export type SectionId = (typeof sections)[number]['id'];

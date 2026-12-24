@@ -22,10 +22,10 @@ const ShareRow = ({ url, title }: { url: string; title: string }) => {
     }
   };
   const link =
-    'inline-flex items-center gap-1.5 border border-ink/30 px-3 py-2 font-monopress text-[10px] uppercase tracking-[0.14em] text-ink-mute transition-colors hover:border-ink hover:text-ink';
+    'inline-flex items-center gap-1.5 border border-ink/30 px-3 py-2 font-monopress text-xs uppercase tracking-[0.08em] text-ink-mute transition-colors hover:border-ink hover:text-ink';
   return (
-    <div className="flex flex-wrap items-center gap-2">
-      <span className="mr-1 font-monopress text-[9px] uppercase tracking-[0.2em] text-ink-mute">Pass it on</span>
+    <div className="flex flex-wrap items-center gap-2 print:hidden">
+      <span className="mr-1 font-monopress text-xs uppercase tracking-[0.08em] text-ink-mute">Pass it on</span>
       <button type="button" onClick={copy} className={link}>
         {copied ? <Check size={13} /> : <Link2 size={13} />}
         {copied ? 'Copied' : 'Copy link'}
@@ -115,7 +115,7 @@ const BlogPostPage = () => {
       <article className="relative min-h-screen bg-paper text-ink">
         <div className="noise-overlay pointer-events-none absolute inset-0 z-10 opacity-[0.05] mix-blend-multiply" />
         <div className="relative mx-auto w-full max-w-3xl px-5 pb-24 pt-28 sm:px-8 sm:pt-32 lg:px-12">
-          <nav className="mb-8 flex flex-wrap items-center gap-2 font-monopress text-[10px] uppercase tracking-[0.18em] text-ink-mute">
+          <nav className="mb-8 flex flex-wrap items-center gap-2 font-monopress text-xs uppercase tracking-[0.08em] text-ink-mute">
             <Link to="/" className="hover:text-oxblood">Home</Link>
             <span>/</span>
             <Link to="/#blog" className="hover:text-oxblood">Blog</Link>
@@ -124,13 +124,13 @@ const BlogPostPage = () => {
           </nav>
 
           <div className="border-t-4 border-double border-ink" />
-          <div className="flex items-baseline justify-between gap-4 py-2.5 font-monopress text-[10px] uppercase tracking-[0.24em] text-ink-mute">
+          <div className="flex items-baseline justify-between gap-4 py-2.5 font-monopress text-xs uppercase tracking-[0.08em] text-ink-mute">
             <span className="text-oxblood">The Op-Ed</span>
             <span>{post.category}</span>
           </div>
           <div className="border-t border-ink" />
 
-          <div className="mt-6 flex flex-wrap items-center gap-4 font-monopress text-[9px] uppercase tracking-[0.14em] text-ink-mute">
+          <div className="mt-6 flex flex-wrap items-center gap-4 font-monopress text-xs uppercase tracking-[0.08em] text-ink-mute">
             <span className="flex items-center gap-1">
               <Calendar size={12} />
               {post.date}
@@ -158,7 +158,7 @@ const BlogPostPage = () => {
           <PostBody content={post.content} />
 
           <div className="mt-10 border-t border-ink/20 pt-6">
-            <span className="font-monopress text-[9px] uppercase tracking-[0.2em] text-ink-mute">Filed under</span>
+            <span className="font-monopress text-xs uppercase tracking-[0.08em] text-ink-mute">Filed under</span>
             <div className="mt-2.5 flex flex-wrap gap-2">
               {post.tags.map((tag) => (
                 <PressTag key={tag}>{tag}</PressTag>
@@ -168,7 +168,7 @@ const BlogPostPage = () => {
 
           {related && (
             <div className="mt-10 border-t border-ink/20 pt-6">
-              <span className="font-monopress text-[9px] uppercase tracking-[0.2em] text-ink-mute">
+              <span className="font-monopress text-xs uppercase tracking-[0.08em] text-ink-mute">
                 Project referenced
               </span>
               <Link
@@ -184,7 +184,7 @@ const BlogPostPage = () => {
             <nav aria-label="More articles" className="mt-14 grid grid-cols-2 border-y-2 border-ink">
               {older ? (
                 <Link to={`/blog/${older.slug}`} className="group border-r border-ink py-5 pr-4 transition-colors hover:text-oxblood">
-                  <span className="flex items-center gap-1.5 font-monopress text-[9px] uppercase tracking-[0.2em] text-ink-mute">
+                  <span className="flex items-center gap-1.5 font-monopress text-xs uppercase tracking-[0.08em] text-ink-mute">
                     <ArrowLeft size={12} className="transition-transform group-hover:-translate-x-0.5" /> Earlier
                   </span>
                   <span className="mt-1.5 line-clamp-2 block font-display text-sm font-black uppercase leading-tight sm:text-base">
@@ -196,7 +196,7 @@ const BlogPostPage = () => {
               )}
               {newer ? (
                 <Link to={`/blog/${newer.slug}`} className="group py-5 pl-4 text-right transition-colors hover:text-oxblood">
-                  <span className="flex items-center justify-end gap-1.5 font-monopress text-[9px] uppercase tracking-[0.2em] text-ink-mute">
+                  <span className="flex items-center justify-end gap-1.5 font-monopress text-xs uppercase tracking-[0.08em] text-ink-mute">
                     Later <ArrowRight size={12} className="transition-transform group-hover:translate-x-0.5" />
                   </span>
                   <span className="mt-1.5 line-clamp-2 block font-display text-sm font-black uppercase leading-tight sm:text-base">
@@ -212,7 +212,7 @@ const BlogPostPage = () => {
           <div className="mt-10">
             <Link
               to="/#blog"
-              className="inline-flex items-center gap-2 font-monopress text-[11px] uppercase tracking-[0.16em] text-ink hover:text-oxblood"
+              className="inline-flex items-center gap-2 font-monopress text-xs uppercase tracking-[0.08em] text-ink hover:text-oxblood"
             >
               <ArrowLeft size={14} /> Back to all articles
             </Link>

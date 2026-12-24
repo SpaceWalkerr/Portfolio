@@ -68,11 +68,11 @@ const EasterEggs = () => {
             className="w-full max-w-lg border-2 border-ink bg-paper p-6 text-center text-ink shadow-2xl sm:p-8"
           >
             <div className="border-b-4 border-double border-ink pb-2 font-editorial text-xl italic">The Nandan Review</div>
-            <div className="flex justify-between border-b border-ink py-1.5 font-monopress text-[9px] uppercase tracking-[0.2em] text-ink-mute">
+            <div className="flex justify-between border-b border-ink py-1.5 font-monopress text-xs uppercase tracking-[0.08em] text-ink-mute">
               <span>Extra Edition</span>
               <span>Price: one cheat code</span>
             </div>
-            <p className="mt-5 font-monopress text-[11px] uppercase tracking-[0.4em] text-oxblood">Extra! Extra!</p>
+            <p className="mt-5 font-monopress text-xs uppercase tracking-[0.4em] text-oxblood">Extra! Extra!</p>
             <h2 className="mt-2 font-display text-4xl font-black uppercase leading-[0.9] tracking-[-0.02em] sm:text-5xl">
               Reader Cracks the Code
             </h2>
@@ -87,14 +87,14 @@ const EasterEggs = () => {
                   setOpen(false);
                   navigate('/puzzle');
                 }}
-                className="bg-ink px-5 py-3 font-monopress text-[10px] uppercase tracking-[0.16em] text-paper transition-colors hover:bg-oxblood"
+                className="bg-ink px-5 py-3 font-monopress text-xs uppercase tracking-[0.08em] text-paper transition-colors hover:bg-oxblood"
               >
                 Claim your prize: the crossword
               </button>
               <button
                 type="button"
                 onClick={() => setOpen(false)}
-                className="border border-ink px-5 py-3 font-monopress text-[10px] uppercase tracking-[0.16em] text-ink transition-colors hover:bg-ink hover:text-paper"
+                className="border border-ink px-5 py-3 font-monopress text-xs uppercase tracking-[0.08em] text-ink transition-colors hover:bg-ink hover:text-paper"
               >
                 Back to the paper
               </button>

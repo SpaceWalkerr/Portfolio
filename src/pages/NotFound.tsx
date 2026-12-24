@@ -27,13 +27,13 @@ const NotFound = () => {
         <div className="noise-overlay pointer-events-none absolute inset-0 z-10 opacity-[0.05] mix-blend-multiply" />
         <div className="relative mx-auto w-full max-w-2xl px-5 py-28 sm:px-8">
           <div className="border-t-4 border-double border-ink" />
-          <div className="flex items-baseline justify-between gap-4 py-2.5 font-monopress text-[10px] uppercase tracking-[0.24em] text-ink-mute">
+          <div className="flex items-baseline justify-between gap-4 py-2.5 font-monopress text-xs uppercase tracking-[0.08em] text-ink-mute">
             <span className="text-oxblood">Stop Press</span>
             <span>Edition Not Found</span>
           </div>
           <div className="border-t border-ink" />
 
-          <p className="mt-10 font-monopress text-[11px] uppercase tracking-[0.3em] text-ink-mute">
+          <p className="mt-10 font-monopress text-xs uppercase tracking-[0.3em] text-ink-mute">
             Error 404
           </p>
           <h1 className="mt-3 font-display text-6xl font-black uppercase leading-[0.85] tracking-[-0.02em] sm:text-8xl">
@@ -47,7 +47,7 @@ const NotFound = () => {
           </p>
 
           <div className="mt-10 border-y border-ink/20 py-2">
-            <span className="font-monopress text-[9px] uppercase tracking-[0.2em] text-ink-faint">
+            <span className="font-monopress text-xs uppercase tracking-[0.08em] text-ink-faint">
               Continue reading
             </span>
           </div>
@@ -56,7 +56,7 @@ const NotFound = () => {
               <li key={to}>
                 <Link
                   to={to}
-                  className="group flex items-center gap-3 py-3 font-monopress text-[11px] uppercase tracking-[0.14em] text-ink-mute transition-colors hover:text-oxblood"
+                  className="group flex items-center gap-3 py-3 font-monopress text-xs uppercase tracking-[0.08em] text-ink-mute transition-colors hover:text-oxblood"
                 >
                   <Icon size={14} />
                   <span>{label}</span>
@@ -69,7 +69,7 @@ const NotFound = () => {
           <div className="mt-12">
             <Link
               to="/"
-              className="inline-flex items-center gap-2 border border-ink px-6 py-3 font-monopress text-[11px] uppercase tracking-[0.16em] text-ink transition-colors hover:bg-ink hover:text-paper"
+              className="inline-flex items-center gap-2 border border-ink px-6 py-3 font-monopress text-xs uppercase tracking-[0.08em] text-ink transition-colors hover:bg-ink hover:text-paper"
             >
               <ArrowLeft size={14} /> Back to the Front Page
             </Link>

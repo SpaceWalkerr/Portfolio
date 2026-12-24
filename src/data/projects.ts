@@ -23,11 +23,11 @@ export const projects: Project[] = [
     name: 'Whiteboard.ai',
     title: '"Whiteboard.ai" — Collaborative System-Design Whiteboard',
     description:
-      'A real-time collaborative whiteboard for system design where an AI reviews your architecture diagram like a senior engineer — for interview practice, live interviews and team design reviews. Boards are Yjs documents synced over a custom WebSocket server, persisted to Postgres within ~50 ms and editable offline. The canvas is converted into a typed graph that a deterministic rules engine checks before Claude writes a structured review with findings pinned to shapes. Includes email/OAuth sign-in, role-based sharing with an audit log, an interview mode with a timer, private notes, scorecards and full session replay, end-to-end encrypted private rooms, Razorpay subscriptions with plan limits enforced on the server, multi-instance sync over Redis, Row Level Security on every table, a security-hardened CSP, and a CI pipeline with load tests and secret scanning.',
+      'A collaborative whiteboard for system design where you can take any part of your architecture offline and see what stops working. Drills work out from the drawing alone which parts stop, which carry on under strain and what would have helped, on your own or in the middle of a live interview. Boards are Yjs documents synced over a custom WebSocket server, persisted to Postgres within ~50 ms and editable offline. A deterministic rules engine checks the design before Claude writes a structured review with findings pinned to shapes. Includes role-based sharing with an audit log, an interview mode with private notes, scorecards and full session replay, end-to-end encrypted private rooms, Razorpay subscriptions with limits enforced on the server, multi-instance sync over Redis and Row Level Security on every table. Built and tested, not launched yet.',
     tags: ['React', 'TypeScript', 'Yjs', 'Fastify', 'WebSockets', 'PostgreSQL', 'Supabase', 'Redis', 'Claude API', 'Razorpay', 'Turborepo'],
     github: 'https://github.com/SpaceWalkerr/Whiteboard-ai.git',
-    image: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=800&q=80&fm=webp',
-    fallbackImage: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=800&q=80&fm=webp',
+    image: '/shots/whiteboard-ai.jpg',
+    fallbackImage: '/press/whiteboard-ai.jpg',
     category: 'AI',
   },
   {

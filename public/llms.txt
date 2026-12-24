@@ -12,6 +12,7 @@ Recent: Campus Winner in ACG Pack A Pitch 2.0 (Technology & Engineering, 2026) w
 - [Hospitality.ai](https://surajnandan.in/projects/hospitality-ai): an insurance-aware hospital and treatment navigator with source-verified policy citations and deterministic cost ranking (GE HealthCare Precision Care Challenge 2026).
 - [CardBridge](https://surajnandan.in/projects/cardbridge): a card-discount marketplace whose escrow state machine, KYC tiers and access rules are enforced in PostgreSQL.
 - [Job Scheduler](https://surajnandan.in/projects/job-scheduler): a distributed job scheduler on PostgreSQL with SKIP LOCKED claiming and six hand-built scheduling data structures.
+- [Whiteboard.ai](https://surajnandan.in/projects/whiteboard-ai): a collaborative system-design whiteboard where any part can be taken offline to see what stops working. Built, not launched yet.
 - [GigShield](https://surajnandan.in/projects/gigshield): parametric income protection for delivery riders, built by a team of three.
 
 ## Book, writing and work

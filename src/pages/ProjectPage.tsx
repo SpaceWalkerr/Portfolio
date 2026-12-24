@@ -88,7 +88,7 @@ const ProjectPage = () => {
       <article className="relative min-h-screen bg-paper text-ink">
         <div className="noise-overlay pointer-events-none absolute inset-0 z-10 opacity-[0.05] mix-blend-multiply" />
         <div className="relative mx-auto w-full max-w-5xl px-5 pb-24 pt-28 sm:px-8 sm:pt-32 lg:px-12">
-          <nav className="mb-8 flex flex-wrap items-center gap-2 font-monopress text-[10px] uppercase tracking-[0.18em] text-ink-mute">
+          <nav className="mb-8 flex flex-wrap items-center gap-2 font-monopress text-xs uppercase tracking-[0.08em] text-ink-mute">
             <Link to="/" className="hover:text-oxblood">Home</Link>
             <span>/</span>
             <Link to="/#projects" className="hover:text-oxblood">Projects</Link>
@@ -97,7 +97,7 @@ const ProjectPage = () => {
           </nav>
 
           <div className="border-t-4 border-double border-ink" />
-          <div className="flex items-baseline justify-between gap-4 py-2.5 font-monopress text-[10px] uppercase tracking-[0.24em] text-ink-mute">
+          <div className="flex items-baseline justify-between gap-4 py-2.5 font-monopress text-xs uppercase tracking-[0.08em] text-ink-mute">
             <span className="text-oxblood">Special Edition</span>
             <span>{project.category}</span>
           </div>
@@ -126,7 +126,7 @@ const ProjectPage = () => {
                   type="button"
                   onClick={togglePlayback}
                   aria-label={paused ? 'Play clip' : 'Pause clip'}
-                  className="absolute bottom-3 right-3 flex items-center gap-1.5 border border-ink bg-paper/90 px-2.5 py-1.5 font-monopress text-[9px] uppercase tracking-[0.14em] text-ink transition-colors hover:bg-ink hover:text-paper"
+                  className="absolute bottom-3 right-3 flex items-center gap-1.5 border border-ink bg-paper/90 px-2.5 py-1.5 font-monopress text-xs uppercase tracking-[0.08em] text-ink transition-colors hover:bg-ink hover:text-paper"
                 >
                   {paused ? <Play size={12} /> : <Pause size={12} />}
                   {paused ? 'Play' : 'Pause'}
@@ -145,7 +145,7 @@ const ProjectPage = () => {
               />
             )}
             {clip && motionOk && (
-              <figcaption className="absolute left-0 top-0 bg-ink px-2 py-1 font-monopress text-[9px] uppercase tracking-[0.14em] text-paper">
+              <figcaption className="absolute left-0 top-0 bg-ink px-2 py-1 font-monopress text-xs uppercase tracking-[0.08em] text-paper">
                 Live capture
               </figcaption>
             )}
@@ -156,7 +156,7 @@ const ProjectPage = () => {
           </p>
 
           <div className="mt-8">
-            <span className="font-monopress text-[9px] uppercase tracking-[0.2em] text-ink-mute">Tech Stack</span>
+            <span className="font-monopress text-xs uppercase tracking-[0.08em] text-ink-mute">Tech Stack</span>
             <div className="mt-2.5 flex flex-wrap gap-2">
               {project.tags.map((t) => (
                 <PressTag key={t}>{t}</PressTag>
@@ -181,7 +181,7 @@ const ProjectPage = () => {
 
           {relatedPost && (
             <div className="mt-12 border-t border-ink/20 pt-6">
-              <span className="font-monopress text-[9px] uppercase tracking-[0.2em] text-ink-mute">
+              <span className="font-monopress text-xs uppercase tracking-[0.08em] text-ink-mute">
                 Related reading
               </span>
               <Link
@@ -199,7 +199,7 @@ const ProjectPage = () => {
               to={`/projects/${prev.slug}`}
               className="group border-r border-ink py-5 pr-4 transition-colors hover:text-oxblood"
             >
-              <span className="flex items-center gap-1.5 font-monopress text-[9px] uppercase tracking-[0.2em] text-ink-mute">
+              <span className="flex items-center gap-1.5 font-monopress text-xs uppercase tracking-[0.08em] text-ink-mute">
                 <ArrowLeft size={12} className="transition-transform group-hover:-translate-x-0.5" /> Previous
               </span>
               <span className="mt-1.5 block font-display text-base font-black uppercase leading-tight sm:text-lg">
@@ -210,7 +210,7 @@ const ProjectPage = () => {
               to={`/projects/${next.slug}`}
               className="group py-5 pl-4 text-right transition-colors hover:text-oxblood"
             >
-              <span className="flex items-center justify-end gap-1.5 font-monopress text-[9px] uppercase tracking-[0.2em] text-ink-mute">
+              <span className="flex items-center justify-end gap-1.5 font-monopress text-xs uppercase tracking-[0.08em] text-ink-mute">
                 Next <ArrowRight size={12} className="transition-transform group-hover:translate-x-0.5" />
               </span>
               <span className="mt-1.5 block font-display text-base font-black uppercase leading-tight sm:text-lg">
@@ -222,7 +222,7 @@ const ProjectPage = () => {
           <div className="mt-10">
             <Link
               to="/#projects"
-              className="inline-flex items-center gap-2 font-monopress text-[11px] uppercase tracking-[0.16em] text-ink hover:text-oxblood"
+              className="inline-flex items-center gap-2 font-monopress text-xs uppercase tracking-[0.08em] text-ink hover:text-oxblood"
             >
               <ArrowLeft size={14} /> Back to all projects
             </Link>

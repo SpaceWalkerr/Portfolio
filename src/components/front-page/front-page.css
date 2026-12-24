@@ -274,12 +274,40 @@
   position: relative;
 }
 
+/* On paper the name is the title. On screen it hides once scrolled past, and the print button is at the end of the page. */
 @media print {
-  .fp-track {
+  .fp-track,
+  .fp-stage {
+    position: static;
     height: auto;
+    background: none;
+    color: #000;
   }
   .fp-canvas,
-  .fp-side {
+  .fp-slot,
+  .fp-edition,
+  .fp-actions {
     display: none;
+  }
+  .fp-name,
+  .fp-side.fp-pitch {
+    position: static;
+    visibility: visible;
+    width: auto;
+    text-align: left;
+    color: #000;
+  }
+  .fp-name {
+    font-size: 14cqw;
+    font-stretch: 75%;
+    line-height: 0.85;
+  }
+  .fp-name span,
+  .fp-name span:last-child {
+    display: inline;
+    font-stretch: inherit;
+  }
+  .fp-pitch .fp-lead {
+    margin-top: 1rem;
   }
 }

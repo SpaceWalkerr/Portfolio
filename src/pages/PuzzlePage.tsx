@@ -118,7 +118,7 @@ const PuzzlePage = () => {
 
   const clueList = (d: Dir) => (
     <div>
-      <h2 className="border-b-2 border-ink pb-1.5 font-monopress text-[10px] uppercase tracking-[0.2em] text-ink">{d}</h2>
+      <h2 className="border-b-2 border-ink pb-1.5 font-monopress text-xs uppercase tracking-[0.08em] text-ink">{d}</h2>
       <ol className="mt-2 space-y-1.5">
         {entries
           .filter((e) => e.direction === d)
@@ -133,11 +133,11 @@ const PuzzlePage = () => {
                     setDir(d);
                     focus(e.row, e.col);
                   }}
-                  className={`flex w-full gap-2 px-1.5 py-1 text-left font-editorial text-[14.5px] leading-snug transition-colors ${
+                  className={`flex w-full gap-2 px-1.5 py-1 text-left font-editorial text-[15px] leading-snug transition-colors ${
                     on ? 'bg-ink text-paper' : 'text-ink hover:bg-ink/10'
                   }`}
                 >
-                  <span className="w-4 shrink-0 font-monopress text-[11px] font-bold">{e.number}</span>
+                  <span className="w-4 shrink-0 font-monopress text-xs font-bold">{e.number}</span>
                   <span>{e.clue}</span>
                 </button>
               </li>
@@ -159,7 +159,7 @@ const PuzzlePage = () => {
         <div className="noise-overlay pointer-events-none absolute inset-0 z-10 opacity-[0.05] mix-blend-multiply" />
         <div className="relative mx-auto w-full max-w-4xl px-5 pb-24 pt-28 sm:px-8 sm:pt-32 lg:px-12">
           <div className="border-t-4 border-double border-ink" />
-          <div className="flex items-baseline justify-between gap-4 py-2.5 font-monopress text-[10px] uppercase tracking-[0.24em] text-ink-mute">
+          <div className="flex items-baseline justify-between gap-4 py-2.5 font-monopress text-xs uppercase tracking-[0.08em] text-ink-mute">
             <span className="text-oxblood">Puzzles</span>
             <span>Pg. 32</span>
           </div>
@@ -190,11 +190,11 @@ const PuzzlePage = () => {
                       <div
                         key={`${r}-${c}`}
                         className={`relative h-11 w-11 sm:h-14 sm:w-14 ${
-                          solved ? 'bg-paper-bright' : isActive ? 'bg-oxblood/25' : inCurrent(r, c) ? 'bg-ink/10' : 'bg-paper'
+                          solved ? 'bg-paper-bright' : isActive ? 'bg-[color-mix(in_srgb,var(--color-oxblood)_30%,var(--color-paper))]' : inCurrent(r, c) ? 'bg-[color-mix(in_srgb,var(--color-ink)_14%,var(--color-paper))]' : 'bg-paper'
                         }`}
                       >
                         {n && (
-                          <span className="pointer-events-none absolute left-0.5 top-0 font-monopress text-[9px] text-ink-mute">
+                          <span className="pointer-events-none absolute left-0.5 top-0 font-monopress text-xs text-ink-mute">
                             {n}
                           </span>
                         )}
@@ -234,14 +234,14 @@ const PuzzlePage = () => {
                 <button
                   type="button"
                   onClick={() => setChecked(true)}
-                  className="bg-ink px-4 py-2 font-monopress text-[10px] uppercase tracking-[0.16em] text-paper transition-colors hover:bg-oxblood"
+                  className="bg-ink px-4 py-2 font-monopress text-xs uppercase tracking-[0.08em] text-paper transition-colors hover:bg-oxblood"
                 >
                   Check
                 </button>
                 <button
                   type="button"
                   onClick={reset}
-                  className="inline-flex items-center gap-1.5 border border-ink/40 px-4 py-2 font-monopress text-[10px] uppercase tracking-[0.16em] text-ink-mute transition-colors hover:border-ink hover:text-ink"
+                  className="inline-flex items-center gap-1.5 border border-ink/40 px-4 py-2 font-monopress text-xs uppercase tracking-[0.08em] text-ink-mute transition-colors hover:border-ink hover:text-ink"
                 >
                   <RotateCcw size={12} /> Clear
                 </button>
@@ -265,7 +265,7 @@ const PuzzlePage = () => {
           <div className="mt-14">
             <Link
               to="/"
-              className="inline-flex items-center gap-2 font-monopress text-[11px] uppercase tracking-[0.16em] text-ink hover:text-oxblood"
+              className="inline-flex items-center gap-2 font-monopress text-xs uppercase tracking-[0.08em] text-ink hover:text-oxblood"
             >
               <ArrowLeft size={14} /> Back to the front page
             </Link>

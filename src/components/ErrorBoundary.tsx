@@ -39,7 +39,7 @@ class ErrorBoundary extends Component<Props, State> {
               </svg>
             </div>
             <div>
-              <p className="mb-2 font-monopress text-[10px] uppercase tracking-[0.3em] text-oxblood">
+              <p className="mb-2 font-monopress text-xs uppercase tracking-[0.3em] text-oxblood">
                 Stop the Press
               </p>
               <h1 className="mb-2 font-display text-2xl font-black uppercase tracking-[-0.01em]">
@@ -51,7 +51,7 @@ class ErrorBoundary extends Component<Props, State> {
             </div>
             <button
               onClick={() => window.location.reload()}
-              className="bg-ink px-6 py-3 font-monopress text-[11px] uppercase tracking-[0.16em] text-paper transition-colors hover:bg-oxblood"
+              className="bg-ink px-6 py-3 font-monopress text-xs uppercase tracking-[0.08em] text-paper transition-colors hover:bg-oxblood"
             >
               Refresh Page
             </button>

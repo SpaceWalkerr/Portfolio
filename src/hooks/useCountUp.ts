@@ -1,51 +1,51 @@
 import { useState, useEffect, useCallback } from 'react';
+import { flushSync } from 'react-dom';
 
 /**
- * Counts from 0 to `end` once the element scrolls into view.
+ * Counts up to `end` once, as the element scrolls into view.
+ * At rest it holds the real number, so a page printed early never says zero.
  * `ref` is a callback ref, so it also works for elements that mount later
  * (e.g. inside a collapsed section that opens after first render).
  */
 const useCountUp = (end: number, duration: number = 2000) => {
-  const [count, setCount] = useState(0);
-  const [hasStarted, setHasStarted] = useState(false);
+  const [progress, setProgress] = useState(1);
   const [el, setEl] = useState<HTMLElement | null>(null);
   const ref = useCallback((node: HTMLElement | null) => setEl(node), []);
 
   useEffect(() => {
-    if (!el || hasStarted) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) setHasStarted(true);
-      },
-      { threshold: 0.3 }
-    );
+    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let raf = 0;
+
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      let start: number | null = null;
+      const tick = (now: number) => {
+        start ??= now;
+        const done = Math.min((now - start) / duration, 1);
+        setProgress(done);
+        if (done < 1) raf = requestAnimationFrame(tick);
+      };
+      raf = requestAnimationFrame(tick);
+    });
     observer.observe(el);
-    return () => observer.disconnect();
-  }, [el, hasStarted]);
 
-  useEffect(() => {
-    if (!hasStarted) return;
-
-    let startTime: number | null = null;
-    let animationFrame: number;
-
-    const animate = (timestamp: number) => {
-      if (!startTime) startTime = timestamp;
-      const progress = Math.min((timestamp - startTime) / duration, 1);
-      // Ease out cubic
-      const eased = 1 - Math.pow(1 - progress, 3);
-      setCount(Math.floor(eased * end));
-
-      if (progress < 1) {
-        animationFrame = requestAnimationFrame(animate);
-      }
+    // Printing in the middle of the count: jump to the end before the page is laid out
+    const finish = () => {
+      cancelAnimationFrame(raf);
+      flushSync(() => setProgress(1));
     };
+    window.addEventListener('beforeprint', finish);
 
-    animationFrame = requestAnimationFrame(animate);
-    return () => cancelAnimationFrame(animationFrame);
-  }, [hasStarted, end, duration]);
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(raf);
+      window.removeEventListener('beforeprint', finish);
+    };
+  }, [el, duration]);
 
-  return { count, ref };
+  // Ease out cubic
+  return { count: Math.floor((1 - Math.pow(1 - progress, 3)) * end), ref };
 };
 
 export default useCountUp;

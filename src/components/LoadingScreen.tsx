@@ -93,7 +93,7 @@ const LoadingScreen = ({ isLoading, onSkip }: LoadingScreenProps) => {
               initial={{ opacity: 0, y: -8 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
-              className="font-monopress text-[10px] uppercase tracking-[0.4em] text-oxblood"
+              className="font-monopress text-xs uppercase tracking-[0.4em] text-oxblood"
             >
               Now Printing
             </motion.span>
@@ -125,7 +125,7 @@ const LoadingScreen = ({ isLoading, onSkip }: LoadingScreenProps) => {
 
             <div
               style={{ width: sceneW }}
-              className="mt-1 flex items-baseline justify-between font-monopress text-[10px] uppercase tracking-[0.18em] text-ink-mute"
+              className="mt-1 flex items-baseline justify-between font-monopress text-xs uppercase tracking-[0.08em] text-ink-mute"
             >
               <span>Press Run</span>
               <span className="tabular-nums text-ink">{progress}%</span>
@@ -136,7 +136,7 @@ const LoadingScreen = ({ isLoading, onSkip }: LoadingScreenProps) => {
                 aria-hidden="true"
                 animate={{ opacity: [0.35, 1, 0.35] }}
                 transition={{ duration: 1.6, repeat: Infinity, ease: 'easeInOut' }}
-                className="mt-6 font-monopress text-[10px] uppercase tracking-[0.24em] text-ink-faint"
+                className="mt-6 font-monopress text-xs uppercase tracking-[0.08em] text-ink-faint"
               >
                 Setting Type…
               </motion.div>
@@ -149,7 +149,7 @@ const LoadingScreen = ({ isLoading, onSkip }: LoadingScreenProps) => {
                   e.stopPropagation();
                   onSkip();
                 }}
-                className="mt-8 border border-ink/30 px-4 py-2 font-monopress text-[10px] uppercase tracking-[0.2em] text-ink-mute transition-colors hover:border-ink hover:text-ink"
+                className="mt-8 border border-ink/30 px-4 py-2 font-monopress text-xs uppercase tracking-[0.08em] text-ink-mute transition-colors hover:border-ink hover:text-ink"
               >
                 Skip intro <span className="hidden sm:inline">— or press any key</span>
               </button>

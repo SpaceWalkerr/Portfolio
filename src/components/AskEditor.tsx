@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { MessageSquareText, X, ArrowUp, RotateCcw } from 'lucide-react';
 import { renderInline } from '../lib/inline';
@@ -35,6 +36,7 @@ const loadHistory = (): Message[] => {
 };
 
 const AskEditor = () => {
+  const { pathname } = useLocation();
   const [ready, setReady] = useState(false);
   const [open, setOpen] = useState(false);
   const [messages, setMessages] = useState<Message[]>(loadHistory);
@@ -44,6 +46,18 @@ const AskEditor = () => {
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const abortRef = useRef<AbortController | null>(null);
   const panelRef = useDialog(open, () => setOpen(false));
+
+  // The front page keeps its own buttons in this corner, so the launcher waits until they are gone
+  const [clear, setClear] = useState(false);
+  useEffect(() => {
+    const check = () => {
+      const front = document.getElementById('home');
+      setClear(!front || front.getBoundingClientRect().bottom < window.innerHeight);
+    };
+    check();
+    window.addEventListener('scroll', check, { passive: true });
+    return () => window.removeEventListener('scroll', check);
+  }, [pathname]);
 
   // Only show the desk once the server says the Editor is on duty
   useEffect(() => {
@@ -119,14 +133,14 @@ const AskEditor = () => {
   return (
     <>
       <AnimatePresence>
-        {!open && (
+        {!open && clear && (
           <motion.button
             type="button"
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 16 }}
             onClick={() => setOpen(true)}
-            className="fixed bottom-8 left-5 z-50 flex items-center gap-2 border-2 border-ink bg-paper px-4 py-3 font-monopress text-[10px] uppercase tracking-[0.16em] text-ink shadow-[4px_4px_0_0_var(--color-ink)] transition-all hover:-translate-y-1 hover:bg-ink hover:text-paper sm:left-8"
+            className="fixed bottom-8 left-5 z-50 flex items-center gap-2 border-2 border-ink bg-paper px-4 py-3 font-monopress text-xs uppercase tracking-[0.08em] text-ink shadow-[4px_4px_0_0_var(--color-ink)] transition-all hover:-translate-y-1 hover:bg-ink hover:text-paper sm:left-8"
           >
             <MessageSquareText size={15} />
             Ask the Editor
@@ -151,7 +165,7 @@ const AskEditor = () => {
             <div className="flex items-center justify-between border-b-4 border-double border-ink px-4 py-2.5">
               <div>
                 <span className="block font-editorial text-lg italic leading-none">The Letters Desk</span>
-                <span className="mt-1 block font-monopress text-[9px] uppercase tracking-[0.16em] text-ink-mute">
+                <span className="mt-1 block font-monopress text-xs uppercase tracking-[0.08em] text-ink-mute">
                   Ask the Editor about Suraj's work
                 </span>
               </div>
@@ -191,7 +205,7 @@ const AskEditor = () => {
                         key={s}
                         type="button"
                         onClick={() => ask(s)}
-                        className="border border-ink/30 px-3 py-2 text-left font-editorial text-[14px] text-ink transition-colors hover:border-ink hover:bg-ink hover:text-paper"
+                        className="border border-ink/30 px-3 py-2 text-left font-editorial text-[15px] text-ink transition-colors hover:border-ink hover:bg-ink hover:text-paper"
                       >
                         {s}
                       </button>
@@ -202,18 +216,18 @@ const AskEditor = () => {
                 messages.map((m, i) =>
                   m.role === 'user' ? (
                     <div key={i} className="ml-8 border-l-2 border-oxblood pl-3">
-                      <span className="block font-monopress text-[9px] uppercase tracking-[0.16em] text-oxblood">
+                      <span className="block font-monopress text-xs uppercase tracking-[0.08em] text-oxblood">
                         You wrote
                       </span>
-                      <p className="mt-1 font-editorial text-[14.5px] leading-relaxed text-ink">{m.content}</p>
+                      <p className="mt-1 font-editorial text-[15px] leading-relaxed text-ink">{m.content}</p>
                     </div>
                   ) : (
                     <div key={i}>
-                      <span className="block font-monopress text-[9px] uppercase tracking-[0.16em] text-ink-mute">
+                      <span className="block font-monopress text-xs uppercase tracking-[0.08em] text-ink-mute">
                         The Editor replies
                       </span>
                       {m.content ? (
-                        <div className="mt-1 space-y-2.5 font-editorial text-[14.5px] leading-relaxed text-ink">
+                        <div className="mt-1 space-y-2.5 font-editorial text-[15px] leading-relaxed text-ink">
                           {m.content.split(/\n\s*\n/).map((para, j) => (
                             <p key={j}>{renderInline(para)}</p>
                           ))}
@@ -222,7 +236,7 @@ const AskEditor = () => {
                         <motion.span
                           animate={{ opacity: [0.3, 1, 0.3] }}
                           transition={{ duration: 1.2, repeat: Infinity }}
-                          className="mt-1 block font-monopress text-[10px] uppercase tracking-[0.2em] text-ink-faint"
+                          className="mt-1 block font-monopress text-xs uppercase tracking-[0.08em] text-ink-faint"
                         >
                           Setting type…
                         </motion.span>
@@ -257,7 +271,7 @@ const AskEditor = () => {
                 }}
                 rows={1}
                 placeholder="Ask about a project, a role, a skill…"
-                className="max-h-28 min-h-[42px] flex-1 resize-none border border-ink/40 bg-paper-bright px-3 py-2.5 font-editorial text-[14.5px] text-ink placeholder:text-ink-faint focus:border-ink focus:outline-none"
+                className="max-h-28 min-h-[42px] flex-1 resize-none border border-ink/40 bg-paper-bright px-3 py-2 font-editorial text-base text-ink placeholder:text-ink-faint focus:border-ink focus:outline-none"
               />
               <button
                 type="submit"
@@ -268,7 +282,7 @@ const AskEditor = () => {
                 <ArrowUp size={17} />
               </button>
             </form>
-            <p className="px-3 pb-2 font-monopress text-[8.5px] uppercase tracking-[0.12em] text-ink-faint">
+            <p className="px-3 pb-2 font-monopress text-xs uppercase tracking-[0.08em] text-ink-faint">
               AI-generated from this site's content — verify details with Suraj.
             </p>
           </motion.div>

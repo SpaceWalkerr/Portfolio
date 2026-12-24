@@ -4,7 +4,6 @@ import { Mail, MapPin, Send, Github, Linkedin, Twitter, Phone, Braces, Coffee, P
 import emailjs from '@emailjs/browser';
 import { PressSection, SectionMasthead, pressReveal } from './ui/press';
 import MediumIcon from './ui/medium-icon';
-import { withBase } from '../lib/utils';
 import { LOCATION, PROFILES } from '../data/site';
 
 // Three.js is a heavy dependency (~130KB gzipped) — code-split so it's only
@@ -13,15 +12,15 @@ const loadWaxSeal = () => import('./ui/wax-seal');
 const WaxSeal = lazy(loadWaxSeal);
 
 const socialLinks = [
-  { icon: Github, label: 'GitHub', handle: '@SpaceWalkerr', url: 'https://github.com/SpaceWalkerr' },
-  { icon: Linkedin, label: 'LinkedIn', handle: '@surajnandan', url: 'https://www.linkedin.com/in/surajnandan/' },
-  { icon: Braces, label: 'LeetCode', handle: '@SurajNandan', url: 'https://leetcode.com/u/SurajNandan/' },
-  { icon: Twitter, label: 'Twitter', handle: '@SurajNandan1625', url: 'https://x.com/SurajNandan1625' },
-  { icon: Coffee, label: 'Ko-fi', handle: 'Buy me a coffee', url: 'https://ko-fi.com/surajnandan' },
-  { icon: PenLine, label: 'DEV', handle: '@suraj_nandan', url: PROFILES.devto },
-  { icon: MediumIcon, label: 'Medium', handle: '@suraj-nandan', url: PROFILES.medium },
-  { icon: Briefcase, label: 'Fiverr', handle: '@surajnandan7', url: PROFILES.fiverr },
-  { icon: ShoppingBag, label: 'Gumroad', handle: 'Guides & tools', url: PROFILES.gumroad },
+  { icon: Github, label: 'GitHub', url: 'https://github.com/SpaceWalkerr' },
+  { icon: Linkedin, label: 'LinkedIn', url: 'https://www.linkedin.com/in/surajnandan/' },
+  { icon: Braces, label: 'LeetCode', url: 'https://leetcode.com/u/SurajNandan/' },
+  { icon: Twitter, label: 'Twitter', url: 'https://x.com/SurajNandan1625' },
+  { icon: Coffee, label: 'Ko-fi', url: 'https://ko-fi.com/surajnandan' },
+  { icon: PenLine, label: 'DEV', url: PROFILES.devto },
+  { icon: MediumIcon, label: 'Medium', url: PROFILES.medium },
+  { icon: Briefcase, label: 'Fiverr', url: PROFILES.fiverr },
+  { icon: ShoppingBag, label: 'Gumroad', url: PROFILES.gumroad },
 ];
 
 const Contact = () => {
@@ -118,17 +117,15 @@ const Contact = () => {
   };
 
   const fieldClass = (field: 'name' | 'email' | 'message') =>
-    `w-full border bg-paper px-4 py-3 font-editorial text-[15px] text-ink placeholder:text-ink-faint focus:outline-none ${
+    `w-full border bg-paper px-4 py-3 font-editorial text-base text-ink placeholder:text-ink-faint focus:outline-none ${
       fieldErrors[field] && touched[field] ? 'border-oxblood' : 'border-ink/40 focus:border-ink'
     }`;
 
   return (
     <PressSection id="contact">
       <SectionMasthead
-        section="Section G"
-        name="Correspondence"
-        headline="Letters to the Editor"
-        standfirst="Have a project in mind? Write in — every letter is read, and most get a reply within the day."
+        headline="Write to me"
+        standfirst="Have a project in mind? I read every letter, and most get a reply within the day."
       />
 
       <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
@@ -141,13 +138,9 @@ const Contact = () => {
           className="space-y-10"
         >
           <div>
-            <p className="mb-6 font-editorial text-[15px] italic leading-relaxed text-ink-mute">
-              Open to collaborations and opportunities — let's build something worth printing.
-            </p>
-
             <dl className="divide-y divide-ink/20 border-y border-ink">
               <div className="flex items-center justify-between py-3.5">
-                <dt className="font-monopress text-[10px] uppercase tracking-[0.18em] text-ink-mute">
+                <dt className="font-monopress text-xs uppercase tracking-[0.08em] text-ink-mute">
                   <span className="mr-2 inline-flex items-center gap-1.5">
                     <Mail className="h-3.5 w-3.5" /> Email
                   </span>
@@ -162,7 +155,7 @@ const Contact = () => {
                 </dd>
               </div>
               <div className="flex items-center justify-between py-3.5">
-                <dt className="font-monopress text-[10px] uppercase tracking-[0.18em] text-ink-mute">
+                <dt className="font-monopress text-xs uppercase tracking-[0.08em] text-ink-mute">
                   <span className="mr-2 inline-flex items-center gap-1.5">
                     <Phone className="h-3.5 w-3.5" /> Phone
                   </span>
@@ -174,7 +167,7 @@ const Contact = () => {
                 </dd>
               </div>
               <div className="flex items-center justify-between py-3.5">
-                <dt className="font-monopress text-[10px] uppercase tracking-[0.18em] text-ink-mute">
+                <dt className="font-monopress text-xs uppercase tracking-[0.08em] text-ink-mute">
                   <span className="mr-2 inline-flex items-center gap-1.5">
                     <MapPin className="h-3.5 w-3.5" /> Location
                   </span>
@@ -184,33 +177,22 @@ const Contact = () => {
             </dl>
           </div>
 
-          {/* Social directory */}
-          <div>
-            <span className="font-monopress text-[10px] uppercase tracking-[0.24em] text-ink-mute">
-              Find Me On
-            </span>
-            <div className="mt-3 grid grid-cols-2 gap-3">
-              {socialLinks.map(({ icon: Icon, label, handle, url }) => (
+          {/* Everywhere else */}
+          <ul className="flex flex-wrap gap-2">
+            {socialLinks.map(({ icon: Icon, label, url }) => (
+              <li key={label}>
                 <a
-                  key={label}
                   href={url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex items-center gap-3 border border-ink/30 px-4 py-3 transition-colors hover:border-ink hover:bg-ink hover:text-paper"
+                  className="flex min-h-[44px] items-center gap-2 border border-ink/40 px-3.5 font-display text-[15px] font-bold transition-colors hover:border-ink hover:bg-ink hover:text-paper"
                 >
-                  <Icon className="h-4 w-4 flex-shrink-0" />
-                  <span>
-                    <span className="block font-monopress text-[10px] uppercase tracking-[0.1em]">
-                      {label}
-                    </span>
-                    <span className="block font-editorial text-xs italic text-ink-mute group-hover:text-paper/70">
-                      {handle}
-                    </span>
-                  </span>
+                  <Icon className="h-4 w-4 flex-shrink-0" aria-hidden="true" />
+                  {label}
                 </a>
-              ))}
-            </div>
-          </div>
+              </li>
+            ))}
+          </ul>
         </motion.div>
 
         {/* ===== The letter form ===== */}
@@ -223,18 +205,10 @@ const Contact = () => {
           viewport={{ once: true, margin: '-60px' }}
           className="border border-ink p-6 sm:p-8"
         >
-          <div className="mb-8 flex items-end justify-between border-b border-ink pb-5">
-            <div className="flex items-center gap-6">
-              <img loading="lazy" src={withBase('/profile.webp')} alt="Suraj Nandan" width={96} height={112} decoding="async" className="h-28 w-24 border border-ink object-cover shadow-sm" />
-              <span className="font-editorial text-3xl italic leading-none tracking-tight">To the Editor,</span>
-            </div>
-            <span className="font-monopress text-[9px] uppercase tracking-[0.16em] text-ink-mute">
-              Correspondence Form
-            </span>
-          </div>
+          <p className="mb-6 font-editorial text-3xl italic leading-none tracking-tight">To the editor,</p>
 
           <div className="mb-5">
-            <label htmlFor="name" className="mb-1.5 block font-monopress text-[10px] uppercase tracking-[0.16em] text-ink-mute">
+            <label htmlFor="name" className="mb-1.5 block font-monopress text-xs uppercase tracking-[0.08em] text-ink-mute">
               Name
             </label>
             <input
@@ -248,12 +222,12 @@ const Contact = () => {
               placeholder="Your name"
             />
             {fieldErrors.name && touched.name && (
-              <p className="mt-1.5 font-monopress text-[10px] uppercase tracking-[0.06em] text-oxblood">{fieldErrors.name}</p>
+              <p className="mt-1.5 font-monopress text-xs uppercase tracking-[0.06em] text-oxblood">{fieldErrors.name}</p>
             )}
           </div>
 
           <div className="mb-5">
-            <label htmlFor="email" className="mb-1.5 block font-monopress text-[10px] uppercase tracking-[0.16em] text-ink-mute">
+            <label htmlFor="email" className="mb-1.5 block font-monopress text-xs uppercase tracking-[0.08em] text-ink-mute">
               Email
             </label>
             <input
@@ -267,12 +241,12 @@ const Contact = () => {
               placeholder="your.email@example.com"
             />
             {fieldErrors.email && touched.email && (
-              <p className="mt-1.5 font-monopress text-[10px] uppercase tracking-[0.06em] text-oxblood">{fieldErrors.email}</p>
+              <p className="mt-1.5 font-monopress text-xs uppercase tracking-[0.06em] text-oxblood">{fieldErrors.email}</p>
             )}
           </div>
 
           <div className="mb-6">
-            <label htmlFor="message" className="mb-1.5 block font-monopress text-[10px] uppercase tracking-[0.16em] text-ink-mute">
+            <label htmlFor="message" className="mb-1.5 block font-monopress text-xs uppercase tracking-[0.08em] text-ink-mute">
               Message
             </label>
             <textarea
@@ -286,14 +260,14 @@ const Contact = () => {
               placeholder="Tell me about your project..."
             />
             {fieldErrors.message && touched.message && (
-              <p className="mt-1.5 font-monopress text-[10px] uppercase tracking-[0.06em] text-oxblood">{fieldErrors.message}</p>
+              <p className="mt-1.5 font-monopress text-xs uppercase tracking-[0.06em] text-oxblood">{fieldErrors.message}</p>
             )}
           </div>
 
           <button
             type="submit"
             disabled={isLoading}
-            className="flex w-full items-center justify-center gap-2 bg-ink px-6 py-3.5 font-monopress text-[11px] uppercase tracking-[0.18em] text-paper transition-colors hover:bg-oxblood disabled:opacity-60"
+            className="flex w-full items-center justify-center gap-2 bg-ink px-6 py-3.5 font-display text-base font-bold text-paper transition-colors hover:bg-oxblood disabled:opacity-60"
           >
             {isLoading ? (
               <>
@@ -307,7 +281,7 @@ const Contact = () => {
             ) : (
               <>
                 <Send size={15} />
-                Send to Print
+                Send the letter
               </>
             )}
           </button>
@@ -327,10 +301,10 @@ const Contact = () => {
                 />
               </Suspense>
               <div>
-                <p className="font-monopress text-[10px] uppercase tracking-[0.1em] text-ink">
+                <p className="font-monopress text-xs uppercase tracking-[0.1em] text-ink">
                   Sealed &amp; sent to the presses
                 </p>
-                <p className="mt-1 font-editorial text-[13px] italic text-ink-mute">
+                <p className="mt-1 font-editorial text-[15px] italic text-ink-mute">
                   I'll get back to you soon.
                 </p>
               </div>
@@ -344,10 +318,10 @@ const Contact = () => {
               exit={{ opacity: 0, y: -8 }}
               className="mt-4 border-l-2 border-oxblood bg-paper-bright p-3.5"
             >
-              <p className="font-monopress text-[10px] uppercase tracking-[0.1em] text-oxblood">
+              <p className="font-monopress text-xs uppercase tracking-[0.1em] text-oxblood">
                 Failed to send
               </p>
-              <p className="mt-1 font-editorial text-[13px] italic text-ink-mute">
+              <p className="mt-1 font-editorial text-[15px] italic text-ink-mute">
                 Please try again, or write directly via email.
               </p>
             </motion.div>

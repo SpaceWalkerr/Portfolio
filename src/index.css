@@ -11,7 +11,7 @@
   --color-paper-bright: #efebdf;
   --color-ink: #17171a;
   --color-ink-mute: #57534a;
-  --color-ink-faint: #847e70;
+  --color-ink-faint: #635e53;
   --color-oxblood: #8a2a2a;
   --color-vermilion: #c6392b;
   --color-noise: 0, 0, 0;
@@ -22,8 +22,8 @@
   --color-paper-bright: #222228;
   --color-ink: #e8e4d9;
   --color-ink-mute: #a39f96;
-  --color-ink-faint: #7a7770;
-  --color-oxblood: #c94a4a;
+  --color-ink-faint: #98948b;
+  --color-oxblood: #e06a66;
   --color-vermilion: #e8604a;
   --color-noise: 255, 255, 255;
 }
@@ -32,8 +32,8 @@
   --color-paper: #f4ecd8;
   --color-paper-bright: #f8f2e4;
   --color-ink: #5b4636;
-  --color-ink-mute: #8b7355;
-  --color-ink-faint: #a8987a;
+  --color-ink-mute: #6e5840;
+  --color-ink-faint: #7a6549;
   --color-oxblood: #8b3a3a;
   --color-vermilion: #b84a3a;
   --color-noise: 0, 0, 0;
@@ -177,15 +177,50 @@
   h1,
   h2,
   h3,
-  h4 {
+  h4,
+  header {
     break-after: avoid-page;
+  }
+
+  header {
+    break-inside: avoid;
+    margin-bottom: 1rem !important;
   }
 
   article,
   li,
   figure,
-  .border-t-2 {
+  #github .grid > * {
     break-inside: avoid;
+  }
+
+  /* Dark panels lose their ground on paper, so their words turn black */
+  .bg-ink,
+  .text-paper {
+    background: none !important;
+    color: #000 !important;
+  }
+
+  /* Controls and the letter form do nothing on paper. The skills are buttons too, but they stay. */
+  button:not(#skills button),
+  form,
+  footer,
+  [role='group'],
+  #projects a[aria-label] {
+    display: none !important;
+  }
+
+  /* Lead stories: smaller headlines and pictures, so each one fits on a page */
+  #work article,
+  #work article > div {
+    padding-top: 0.75rem !important;
+    padding-bottom: 0.75rem !important;
+  }
+  #work article h3 {
+    font-size: 2rem !important;
+  }
+  #work article [class*='aspect-'] {
+    max-width: 100mm;
   }
 
   img {
@@ -204,6 +239,12 @@
   a[href^='/']::after,
   nav a::after {
     content: '';
+  }
+
+  /* Rows, tiles and headings have no room for an address */
+  :is(li, h3, h4) a[href^='http']::after,
+  a[aria-label][href^='http']::after {
+    content: none;
   }
 
   @page {

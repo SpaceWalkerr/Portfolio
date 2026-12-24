@@ -46,7 +46,7 @@ const Footer = () => {
           {/* Colophon */}
           <div>
             <span className="font-editorial text-xl italic">The Nandan Review</span>
-            <p className="mt-3 max-w-sm font-editorial text-[14px] leading-relaxed text-ink-mute">
+            <p className="mt-3 max-w-sm font-editorial text-[15px] leading-relaxed text-ink-mute">
               Full-Stack Developer passionate about building high-performance web applications,
               AI-powered systems, and user-focused platforms.
             </p>
@@ -68,7 +68,7 @@ const Footer = () => {
 
           {/* Index */}
           <div>
-            <span className="font-monopress text-[10px] uppercase tracking-[0.2em] text-ink-mute">
+            <span className="font-monopress text-xs uppercase tracking-[0.08em] text-ink-mute">
               The Index
             </span>
             <ul className="mt-4 grid grid-cols-2 gap-x-6 gap-y-2">
@@ -88,7 +88,7 @@ const Footer = () => {
 
           {/* Correspondence */}
           <div>
-            <span className="font-monopress text-[10px] uppercase tracking-[0.2em] text-ink-mute">
+            <span className="font-monopress text-xs uppercase tracking-[0.08em] text-ink-mute">
               Correspondence
             </span>
             <ul className="mt-4 space-y-2 font-editorial text-[15px] italic">
@@ -108,20 +108,20 @@ const Footer = () => {
               <button
                 type="button"
                 onClick={() => setResumeModalOpen(true)}
-                className="border border-ink px-4 py-2 font-monopress text-[10px] uppercase tracking-[0.14em] text-ink transition-colors hover:bg-ink hover:text-paper"
+                className="border border-ink px-4 py-2 font-monopress text-xs uppercase tracking-[0.08em] text-ink transition-colors hover:bg-ink hover:text-paper"
               >
                 The Résumé
               </button>
               <button
                 type="button"
                 onClick={() => window.print()}
-                className="inline-flex items-center gap-1.5 border border-ink/30 px-4 py-2 font-monopress text-[10px] uppercase tracking-[0.14em] text-ink-mute transition-colors hover:border-ink hover:text-ink"
+                className="inline-flex items-center gap-1.5 border border-ink/30 px-4 py-2 font-monopress text-xs uppercase tracking-[0.08em] text-ink-mute transition-colors hover:border-ink hover:text-ink"
               >
                 <Printer size={13} /> Print this edition
               </button>
               <a
                 href="/rss.xml"
-                className="inline-flex items-center gap-1.5 border border-ink/30 px-4 py-2 font-monopress text-[10px] uppercase tracking-[0.14em] text-ink-mute transition-colors hover:border-ink hover:text-ink"
+                className="inline-flex items-center gap-1.5 border border-ink/30 px-4 py-2 font-monopress text-xs uppercase tracking-[0.08em] text-ink-mute transition-colors hover:border-ink hover:text-ink"
               >
                 <Rss size={13} /> RSS
               </a>
@@ -129,7 +129,7 @@ const Footer = () => {
                 href="https://surajnandan.gumroad.com/l/press-portfolio"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 border border-ink/30 px-4 py-2 font-monopress text-[10px] uppercase tracking-[0.14em] text-ink-mute transition-colors hover:border-ink hover:text-ink"
+                className="inline-flex items-center gap-1.5 border border-ink/30 px-4 py-2 font-monopress text-xs uppercase tracking-[0.08em] text-ink-mute transition-colors hover:border-ink hover:text-ink"
               >
                 <Newspaper size={13} /> Get this template
               </a>
@@ -139,14 +139,14 @@ const Footer = () => {
 
         {/* Resources — guides and tools on Gumroad */}
         <div className="mt-10 flex flex-wrap items-baseline gap-x-5 gap-y-2 border-t border-ink/30 pt-5">
-          <span className="font-monopress text-[10px] uppercase tracking-[0.2em] text-ink-mute">Resources</span>
+          <span className="font-monopress text-xs uppercase tracking-[0.08em] text-ink-mute">Resources</span>
           {resources.map((r) => (
             <a
               key={r.url}
               href={r.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-editorial text-[14px] italic text-ink underline decoration-ink/30 underline-offset-4 transition-colors hover:text-oxblood hover:decoration-oxblood"
+              className="font-editorial text-[15px] italic text-ink underline decoration-ink/30 underline-offset-4 transition-colors hover:text-oxblood hover:decoration-oxblood"
             >
               {r.label}
             </a>
@@ -154,7 +154,7 @@ const Footer = () => {
         </div>
 
         {/* Masthead bottom bar */}
-        <div className="mt-6 flex flex-col items-center justify-between gap-3 border-t border-ink pt-6 font-monopress text-[9px] uppercase tracking-[0.16em] text-ink-mute sm:flex-row">
+        <div className="mt-6 flex flex-col items-center justify-between gap-3 border-t border-ink pt-6 font-monopress text-xs uppercase tracking-[0.08em] text-ink-mute sm:flex-row">
           <p>
             © {currentYear} The Nandan Review —{' '}
             <Link to="/changelog" className="underline decoration-ink/30 underline-offset-4 hover:text-oxblood">

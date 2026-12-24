@@ -16,18 +16,14 @@ import { useIdle } from './hooks/useIdle';
 // In these sections write an <img>'s loading="lazy" before its src. React sets them in that order, and
 // while one section waits for another, a src set first makes Chrome fetch the picture straight away.
 import { book, novel } from './data/book';
+const LeadStories = lazy(() => import('./components/LeadStories'));
 const About = lazy(() => import('./components/About'));
 const Book = lazy(() => import('./components/Book'));
-const DevDesk = lazy(() => import('./components/DevDesk'));
-const Medium = lazy(() => import('./components/Medium'));
+const Writing = lazy(() => import('./components/Writing'));
 const Guides = lazy(() => import('./components/Guides'));
-const Scoreboard = lazy(() => import('./components/Scoreboard'));
-const Skills = lazy(() => import('./components/Skills'));
 const Experience = lazy(() => import('./components/Experience'));
-const Education = lazy(() => import('./components/Education'));
 const Projects = lazy(() => import('./components/Projects'));
 const Certifications = lazy(() => import('./components/Certifications'));
-const Blog = lazy(() => import('./components/Blog'));
 const Contact = lazy(() => import('./components/Contact'));
 const ProjectPage = lazy(() => import('./pages/ProjectPage'));
 const BlogPostPage = lazy(() => import('./pages/BlogPostPage'));
@@ -75,18 +71,14 @@ const Home = () => {
       <Hero />
       <Suspense fallback={<SectionFallback />}>
         <div id="sections">
-          <About />
-          <Book />
-          <DevDesk />
-          <Medium />
-          <Guides />
-          <Scoreboard />
-          <Skills />
-          <Experience />
-          <Education />
+          <LeadStories />
           <Projects />
+          <Experience />
+          <Book />
+          <Writing />
+          <About />
           <Certifications />
-          <Blog />
+          <Guides />
           <Contact />
         </div>
       </Suspense>

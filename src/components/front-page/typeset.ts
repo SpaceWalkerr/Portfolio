@@ -235,7 +235,7 @@ export const typeset = (c: Ctx, { edition, size, ink, shots }: TypesetInput) => 
   const cap = compact ? 84 : 140;
   for (const line of edition.headline) y += setHeadline(c, line, m, y, measure, cap) + (compact ? 22 : 26);
   c.font = `italic 400 ${compact ? 37 : 46}px ${SERIF}`;
-  c.fillText(edition.deck, m, y + (compact ? 28 : 36));
+  c.fillText(edition.deck, m, y + (compact ? 28 : 36), measure);
   const photo = photoRect(size);
   c.fillStyle = ink.mute;
   c.fillRect(photo.x, photo.y, photo.w, photo.h);

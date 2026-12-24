@@ -92,7 +92,7 @@ export const CertificateModal = ({
         <div className="flex items-center justify-between border-b-4 border-double border-ink bg-paper px-4 py-2.5 sm:px-6">
           <div className="flex items-center gap-3">
             <span className="font-editorial text-base italic">The Archive Vault</span>
-            <span className="hidden font-monopress text-[9px] uppercase tracking-[0.16em] text-ink-mute sm:inline">
+            <span className="hidden font-monopress text-xs uppercase tracking-[0.08em] text-ink-mute sm:inline">
               {currentIndex + 1} / {certificates.length}
             </span>
           </div>
@@ -157,7 +157,7 @@ export const CertificateModal = ({
                 href={withBase(certificate.url!)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="absolute bottom-4 right-4 flex items-center gap-1.5 border border-ink/30 bg-paper/90 px-3 py-2 font-monopress text-[9px] uppercase tracking-[0.12em] text-ink backdrop-blur-sm transition-colors hover:bg-ink hover:text-paper"
+                className="absolute bottom-4 right-4 flex items-center gap-1.5 border border-ink/30 bg-paper/90 px-3 py-2 font-monopress text-xs uppercase tracking-[0.08em] text-ink backdrop-blur-sm transition-colors hover:bg-ink hover:text-paper"
               >
                 <ExternalLink size={12} />
                 Open in New Tab
@@ -170,17 +170,17 @@ export const CertificateModal = ({
             <div className="space-y-5">
               {/* Category */}
               <div>
-                <span className="font-monopress text-[9px] uppercase tracking-[0.2em] text-ink-mute">
+                <span className="font-monopress text-xs uppercase tracking-[0.08em] text-ink-mute">
                   Category
                 </span>
-                <p className="mt-1 font-monopress text-[11px] uppercase tracking-[0.1em] text-ink">
+                <p className="mt-1 font-monopress text-xs uppercase tracking-[0.1em] text-ink">
                   {certificate.category}
                 </p>
               </div>
 
               {/* Title */}
               <div>
-                <span className="font-monopress text-[9px] uppercase tracking-[0.2em] text-ink-mute">
+                <span className="font-monopress text-xs uppercase tracking-[0.08em] text-ink-mute">
                   Title
                 </span>
                 <h3 className="mt-1 font-display text-lg font-black uppercase leading-[1.05] tracking-[-0.01em]">
@@ -190,7 +190,7 @@ export const CertificateModal = ({
 
               {/* Platform */}
               <div>
-                <span className="font-monopress text-[9px] uppercase tracking-[0.2em] text-ink-mute">
+                <span className="font-monopress text-xs uppercase tracking-[0.08em] text-ink-mute">
                   Issued By
                 </span>
                 <p className="mt-1 font-editorial text-[15px] italic text-ink">
@@ -200,7 +200,7 @@ export const CertificateModal = ({
 
               {/* Year */}
               <div>
-                <span className="font-monopress text-[9px] uppercase tracking-[0.2em] text-ink-mute">
+                <span className="font-monopress text-xs uppercase tracking-[0.08em] text-ink-mute">
                   Date
                 </span>
                 <p className="mt-1 font-editorial text-[15px] italic text-ink">
@@ -211,7 +211,7 @@ export const CertificateModal = ({
               {/* Score */}
               {certificate.score && (
                 <div>
-                  <span className="font-monopress text-[9px] uppercase tracking-[0.2em] text-ink-mute">
+                  <span className="font-monopress text-xs uppercase tracking-[0.08em] text-ink-mute">
                     Score / Notes
                   </span>
                   <p className="mt-1 font-editorial text-[15px] italic text-oxblood">
@@ -227,7 +227,7 @@ export const CertificateModal = ({
                     href={withBase(certificate.url)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-center gap-2 border border-ink px-4 py-3 font-monopress text-[10px] uppercase tracking-[0.16em] text-ink transition-colors hover:bg-ink hover:text-paper"
+                    className="flex items-center justify-center gap-2 border border-ink px-4 py-3 font-monopress text-xs uppercase tracking-[0.08em] text-ink transition-colors hover:bg-ink hover:text-paper"
                   >
                     <FileText size={14} />
                     Open PDF / Image

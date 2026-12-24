@@ -22,8 +22,11 @@ const themeOptions: { key: Theme; label: string; Icon: typeof Sun }[] = [
 ];
 
 const sectionIds = sections.map((s) => s.id);
-// The masthead name doubles as "Home", so the link row starts at About
-const navLinks = sections.filter((s) => s.id !== 'home' && !('inNav' in s && s.inNav === false));
+const navLinks = sections.filter((s) => 'inMenu' in s);
+const menuIdFor = (id: string) => {
+  const s = sections.find((x) => x.id === id);
+  return s && 'under' in s ? s.under : id;
+};
 
 const Navbar = ({ theme, onSetTheme }: NavbarProps) => {
   const { pathname } = useLocation();
@@ -73,7 +76,7 @@ const Navbar = ({ theme, onSetTheme }: NavbarProps) => {
     goToSection(id);
   };
 
-  const isActive = (id: string) => isHome && activeSection === id;
+  const isActive = (id: string) => isHome && menuIdFor(activeSection) === id;
   const solid = isScrolled || !isHome;
 
   return (
@@ -94,46 +97,46 @@ const Navbar = ({ theme, onSetTheme }: NavbarProps) => {
             onClick={(e) => handleNav(e, 'home')}
             aria-hidden={!solid}
             tabIndex={solid ? undefined : -1}
-            className={`shrink-0 font-editorial text-lg italic leading-none text-ink transition-all duration-500 hover:text-oxblood ${
+            className={`shrink-0 py-3 font-editorial text-lg italic leading-none text-ink transition-all duration-500 hover:text-oxblood ${
               solid ? 'translate-y-0 opacity-100' : 'pointer-events-none -translate-y-1 opacity-0'
             }`}
           >
             The Nandan Review
           </a>
 
-          {/* Desktop section links — same order as the page */}
-          <div className="hidden items-center gap-0.5 xl:flex">
+          {/* Desktop section links — the five in the menu, same order as the page */}
+          <div className="hidden items-center gap-1 lg:flex">
             {navLinks.map((link) => (
               <a
                 key={link.id}
                 href={`/#${link.id}`}
                 onClick={(e) => handleNav(e, link.id)}
                 aria-current={isActive(link.id) ? 'true' : undefined}
-                className={`group relative whitespace-nowrap px-1.5 py-2 font-monopress text-[11px] uppercase tracking-[0.1em] transition-colors duration-200 2xl:px-2.5 2xl:tracking-[0.14em] ${
+                className={`group relative whitespace-nowrap px-3.5 py-3 font-display text-base font-bold transition-colors duration-200 ${
                   isActive(link.id) ? 'text-oxblood' : 'text-ink hover:text-oxblood'
                 }`}
               >
-                {'navLabel' in link ? link.navLabel : link.label}
+                {link.label}
                 {isActive(link.id) ? (
                   <motion.span
                     layoutId="activeUnderline"
-                    className="absolute -bottom-0.5 left-1.5 right-1.5 h-0.5 bg-oxblood 2xl:left-2.5 2xl:right-2.5"
+                    className="absolute -bottom-0.5 left-3.5 right-3.5 h-0.5 bg-oxblood"
                     transition={{ type: 'spring', stiffness: 400, damping: 30 }}
                   />
                 ) : (
-                  <span className="absolute -bottom-0.5 left-1/2 h-px w-0 -translate-x-1/2 bg-ink/40 transition-all duration-200 group-hover:w-[calc(100%-0.75rem)] 2xl:group-hover:w-[calc(100%-1.25rem)]" />
+                  <span className="absolute -bottom-0.5 left-1/2 h-px w-0 -translate-x-1/2 bg-ink/40 transition-all duration-200 group-hover:w-[calc(100%-1.75rem)]" />
                 )}
               </a>
             ))}
           </div>
 
           {/* Desktop tools */}
-          <div className="hidden items-center gap-2 xl:flex">
+          <div className="hidden items-center gap-2 lg:flex">
             <button
               type="button"
               onClick={openCommandPalette}
               aria-label="Open command palette"
-              className={`flex items-center gap-1.5 border px-3 py-2 font-monopress text-[9px] uppercase tracking-[0.12em] transition-colors hover:border-ink hover:text-ink ${
+              className={`flex items-center gap-1.5 border px-3 py-2 font-monopress text-xs uppercase tracking-[0.08em] transition-colors hover:border-ink hover:text-ink ${
                 solid ? 'border-ink/30 text-ink-mute' : 'border-ink text-ink'
               }`}
             >
@@ -179,7 +182,7 @@ const Navbar = ({ theme, onSetTheme }: NavbarProps) => {
                           onSetTheme(key);
                           setThemeDropdownOpen(false);
                         }}
-                        className={`flex w-full items-center gap-3 px-4 py-3 font-monopress text-[10px] uppercase tracking-[0.14em] transition-colors ${
+                        className={`flex w-full items-center gap-3 px-4 py-3 font-monopress text-xs uppercase tracking-[0.08em] transition-colors ${
                           theme === key ? 'bg-ink text-paper' : 'text-ink-mute hover:bg-ink/10 hover:text-ink'
                         }`}
                       >
@@ -196,7 +199,7 @@ const Navbar = ({ theme, onSetTheme }: NavbarProps) => {
             <button
               type="button"
               onClick={() => setResumeModalOpen(true)}
-              className="bg-ink px-4 py-2 font-monopress text-[10px] uppercase tracking-[0.16em] text-paper transition-colors hover:bg-oxblood"
+              className="min-h-[40px] bg-ink px-4 font-display text-[15px] font-bold text-paper transition-colors hover:bg-oxblood"
             >
               Résumé
             </button>
@@ -205,7 +208,7 @@ const Navbar = ({ theme, onSetTheme }: NavbarProps) => {
           {/* Mobile / tablet menu button */}
           <button
             type="button"
-            className={`border p-2.5 text-ink transition-colors hover:border-oxblood hover:text-oxblood xl:hidden ${
+            className={`border p-2.5 text-ink transition-colors hover:border-oxblood hover:text-oxblood lg:hidden ${
               solid ? 'border-ink/40 bg-paper-bright/70' : 'border-ink'
             }`}
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
@@ -226,7 +229,7 @@ const Navbar = ({ theme, onSetTheme }: NavbarProps) => {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.2 }}
-              className="fixed inset-0 z-40 bg-ink/50 xl:hidden"
+              className="fixed inset-0 z-40 bg-ink/50 lg:hidden"
               onClick={() => setIsMobileMenuOpen(false)}
             />
 
@@ -239,7 +242,7 @@ const Navbar = ({ theme, onSetTheme }: NavbarProps) => {
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
               transition={{ type: 'spring', stiffness: 300, damping: 30 }}
-              className="fixed bottom-0 right-0 top-0 z-50 w-[300px] max-w-[85vw] overflow-y-auto border-l-2 border-ink bg-paper shadow-2xl xl:hidden"
+              className="fixed bottom-0 right-0 top-0 z-50 w-[300px] max-w-[85vw] overflow-y-auto border-l-2 border-ink bg-paper shadow-2xl lg:hidden"
             >
               <div className="p-6">
                 <div className="mb-8 flex items-center justify-between border-b-4 border-double border-ink pb-4">
@@ -255,7 +258,7 @@ const Navbar = ({ theme, onSetTheme }: NavbarProps) => {
                 </div>
 
                 <div className="mb-6 space-y-1">
-                  {sections.map((link, index) => (
+                  {navLinks.map((link, index) => (
                     <motion.a
                       key={link.id}
                       href={`/#${link.id}`}
@@ -264,7 +267,7 @@ const Navbar = ({ theme, onSetTheme }: NavbarProps) => {
                       transition={{ delay: 0.04 * index }}
                       onClick={(e) => handleNav(e, link.id)}
                       aria-current={isActive(link.id) ? 'true' : undefined}
-                      className={`flex items-center justify-between border-b border-ink/15 px-1 py-3.5 font-monopress text-xs uppercase tracking-[0.16em] transition-colors ${
+                      className={`flex items-center justify-between border-b border-ink/15 px-1 py-3.5 font-display text-2xl font-black tracking-[-0.02em] transition-colors ${
                         isActive(link.id) ? 'text-oxblood' : 'text-ink hover:text-oxblood'
                       }`}
                     >
@@ -276,7 +279,7 @@ const Navbar = ({ theme, onSetTheme }: NavbarProps) => {
 
                 {/* Edition */}
                 <div className="mb-3 space-y-1">
-                  <span className="mb-2 block px-1 font-monopress text-[9px] uppercase tracking-[0.2em] text-ink-mute">
+                  <span className="mb-2 block px-1 font-monopress text-xs uppercase tracking-[0.08em] text-ink-mute">
                     Edition
                   </span>
                   {themeOptions.map(({ key, label, Icon }) => (
@@ -288,7 +291,7 @@ const Navbar = ({ theme, onSetTheme }: NavbarProps) => {
                         onSetTheme(key);
                         setIsMobileMenuOpen(false);
                       }}
-                      className={`flex w-full items-center gap-3 px-3 py-3 font-monopress text-[11px] uppercase tracking-[0.14em] transition-colors ${
+                      className={`flex w-full items-center gap-3 px-3 py-3 font-monopress text-xs uppercase tracking-[0.08em] transition-colors ${
                         theme === key
                           ? 'bg-ink text-paper'
                           : 'border border-ink/20 text-ink-mute hover:border-ink hover:text-ink'
@@ -303,7 +306,7 @@ const Navbar = ({ theme, onSetTheme }: NavbarProps) => {
 
                 <button
                   type="button"
-                  className="mb-2 flex w-full items-center justify-center gap-2 border border-ink/30 px-5 py-3 font-monopress text-[11px] uppercase tracking-[0.16em] text-ink-mute transition-colors hover:border-ink hover:text-ink"
+                  className="mb-2 flex w-full items-center justify-center gap-2 border border-ink/30 px-5 py-3 font-monopress text-xs uppercase tracking-[0.08em] text-ink-mute transition-colors hover:border-ink hover:text-ink"
                   onClick={() => {
                     setIsMobileMenuOpen(false);
                     openCommandPalette();
@@ -315,7 +318,7 @@ const Navbar = ({ theme, onSetTheme }: NavbarProps) => {
 
                 <button
                   type="button"
-                  className="flex w-full items-center justify-center gap-2 bg-ink px-5 py-3.5 font-monopress text-[11px] uppercase tracking-[0.16em] text-paper transition-colors duration-300 hover:bg-oxblood"
+                  className="flex w-full items-center justify-center gap-2 bg-ink px-5 py-3.5 font-monopress text-xs uppercase tracking-[0.08em] text-paper transition-colors duration-300 hover:bg-oxblood"
                   onClick={() => {
                     setIsMobileMenuOpen(false);
                     setResumeModalOpen(true);
@@ -326,7 +329,7 @@ const Navbar = ({ theme, onSetTheme }: NavbarProps) => {
                 </button>
 
                 <div className="mt-8 border-t border-ink/20 pt-6">
-                  <p className="text-center font-monopress text-[9px] uppercase tracking-[0.2em] text-ink-mute">
+                  <p className="text-center font-monopress text-xs uppercase tracking-[0.08em] text-ink-mute">
                     © {new Date().getFullYear()} The Nandan Review
                   </p>
                 </div>

@@ -68,7 +68,7 @@ const BooksPage = () => {
         <div className="relative mx-auto w-full max-w-5xl px-5 pb-24 pt-28 sm:px-8 sm:pt-32 lg:px-12">
           <nav
             aria-label="Breadcrumb"
-            className="mb-8 flex flex-wrap items-center gap-2 font-monopress text-[10px] uppercase tracking-[0.18em] text-ink-mute"
+            className="mb-8 flex flex-wrap items-center gap-2 font-monopress text-xs uppercase tracking-[0.08em] text-ink-mute"
           >
             <Link to="/" className="hover:text-oxblood">
               Home
@@ -78,7 +78,7 @@ const BooksPage = () => {
           </nav>
 
           <div className="border-t-4 border-double border-ink" />
-          <div className="flex items-baseline justify-between gap-4 py-2.5 font-monopress text-[10px] uppercase tracking-[0.24em] text-ink-mute">
+          <div className="flex items-baseline justify-between gap-4 py-2.5 font-monopress text-xs uppercase tracking-[0.08em] text-ink-mute">
             <span className="text-oxblood">The Shelf</span>
             <span>
               {books.length} books · {new Date().getFullYear()}
@@ -114,21 +114,21 @@ const BooksPage = () => {
                   />
                 </Link>
                 <div>
-                  <span className="font-monopress text-[10px] uppercase tracking-[0.22em] text-oxblood">{b.genre}</span>
+                  <span className="font-monopress text-xs uppercase tracking-[0.08em] text-oxblood">{b.genre}</span>
                   <h2 className="mt-2 font-display text-4xl font-black uppercase leading-[0.9] tracking-[-0.02em] sm:text-5xl">
                     <Link to={b.path} className="hover:text-oxblood">
                       {b.title}
                     </Link>
                   </h2>
                   <p className="mt-2 font-editorial text-lg italic text-ink-mute">{b.subtitle}</p>
-                  <p className="mt-1 font-monopress text-[10.5px] uppercase tracking-[0.16em] text-ink-mute">
+                  <p className="mt-1 font-monopress text-xs uppercase tracking-[0.08em] text-ink-mute">
                     By <span className="text-ink">{b.author}</span>
                   </p>
                   <p className="mt-5 max-w-2xl font-editorial text-[16px] leading-relaxed">{b.blurb[0]}</p>
                   <div className="mt-6 flex flex-wrap items-center gap-3">
                     <Link
                       to={b.path}
-                      className="inline-flex items-center gap-2 bg-ink px-5 py-3 font-monopress text-[10.5px] uppercase tracking-[0.16em] text-paper transition-colors hover:bg-oxblood"
+                      className="inline-flex items-center gap-2 bg-ink px-5 py-3 font-monopress text-xs uppercase tracking-[0.08em] text-paper transition-colors hover:bg-oxblood"
                     >
                       About {b.title}
                     </Link>
@@ -137,7 +137,7 @@ const BooksPage = () => {
                         href={b.buyUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 border border-ink px-4 py-3 font-monopress text-[10.5px] uppercase tracking-[0.16em] text-ink transition-colors hover:bg-ink hover:text-paper"
+                        className="inline-flex items-center gap-2 border border-ink px-4 py-3 font-monopress text-xs uppercase tracking-[0.08em] text-ink transition-colors hover:bg-ink hover:text-paper"
                       >
                         Kindle <ArrowUpRight size={13} />
                       </a>
@@ -148,7 +148,7 @@ const BooksPage = () => {
                         href={e.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 border border-ink px-4 py-3 font-monopress text-[10.5px] uppercase tracking-[0.16em] text-ink transition-colors hover:bg-ink hover:text-paper"
+                        className="inline-flex items-center gap-2 border border-ink px-4 py-3 font-monopress text-xs uppercase tracking-[0.08em] text-ink transition-colors hover:bg-ink hover:text-paper"
                       >
                         {e.label} <ArrowUpRight size={13} />
                       </a>
@@ -179,7 +179,7 @@ const BooksPage = () => {
           <div className="mt-10">
             <Link
               to="/"
-              className="inline-flex items-center gap-2 font-monopress text-[11px] uppercase tracking-[0.16em] text-ink hover:text-oxblood"
+              className="inline-flex items-center gap-2 font-monopress text-xs uppercase tracking-[0.08em] text-ink hover:text-oxblood"
             >
               <ArrowLeft size={14} /> Back to the front page
             </Link>

@@ -2,6 +2,7 @@ import type { Certificate } from '../components/ui/certificate-card';
 
 export const certifications: Certificate[] = [
   // Featured/Priority Certificates
+  { title: 'ACG Pack A Pitch 2.0 — Campus Winner (Technology & Engineering)', platform: 'ACG World', year: 'Sep 2026', category: 'Competitions', url: undefined, featured: true, score: 'Through to the Grand Finale' },
   { title: 'Natural Language Processing', platform: 'NPTEL', year: 'Jan–Apr 2026', category: 'AI/ML', url: '/certificates/natural-language-processing-nptel.pdf', featured: true, score: '66/100 — 12-week course' },
   { title: 'Ideathon 3.0 — II Position', platform: 'Faculty of Management, SRM IST Delhi-NCR', year: 'April 2026', category: 'Competitions', url: '/certificates/ideathon-3-0-second-position.pdf', featured: true, score: 'Runner-up' },
   { title: 'Human Computer Interaction', platform: 'NPTEL / IIT Delhi', year: 'Jan–Apr 2025', category: 'Certifications', url: '/certificates/human-computer-interaction-iit.pdf', featured: true, score: '90/100 — Gold Medal' },
@@ -51,7 +52,6 @@ export const certifications: Certificate[] = [
   { title: 'Nestlé E-learning 2026 — Resilience', platform: 'Nestlé Nesternship', year: '2026', category: 'Workshops', url: '/certificates/nestle-elearning-resilience-2026.pdf' },
 
   // Competitions & Hackathons (rest)
-  { title: 'ACG Pack A Pitch 2.0 — Campus Winner (Technology & Engineering)', platform: 'ACG World', year: 'Sep 2026', category: 'Competitions', url: undefined, score: 'Campus Winner · Grand Finale' },
   { title: 'Bharatiya Antariksh Hackathon 2026 — Idea Submission', platform: 'ISRO & Hack2skill', year: '2026', category: 'Competitions', url: '/certificates/bharatiya-antariksh-hackathon-2026.pdf' },
   { title: 'Burnout (Innovate 2024) — Participation', platform: 'SRM Institute of Science & Technology', year: 'April 2024', category: 'Competitions', url: '/certificates/BurnOut.jpg' },
   { title: 'Meditech Innovation (Innovate 2024) — III Position', platform: 'SRM IST', year: 'April 2024', category: 'Competitions', url: '/certificates/Meditech.jpg' },

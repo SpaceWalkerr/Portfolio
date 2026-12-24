@@ -29,7 +29,7 @@ const ChangelogPage = () => {
         <div className="noise-overlay pointer-events-none absolute inset-0 z-10 opacity-[0.05] mix-blend-multiply" />
         <div className="relative mx-auto w-full max-w-3xl px-5 pb-24 pt-28 sm:px-8 sm:pt-32 lg:px-12">
           <div className="border-t-4 border-double border-ink" />
-          <div className="flex items-baseline justify-between gap-4 py-2.5 font-monopress text-[10px] uppercase tracking-[0.24em] text-ink-mute">
+          <div className="flex items-baseline justify-between gap-4 py-2.5 font-monopress text-xs uppercase tracking-[0.08em] text-ink-mute">
             <span className="text-oxblood">Back Page</span>
             <span>The Record</span>
           </div>
@@ -50,7 +50,7 @@ const ChangelogPage = () => {
                   aria-hidden="true"
                   className={`absolute -left-[7px] top-1.5 h-3 w-3 border-2 border-ink ${i === 0 ? 'bg-oxblood' : 'bg-paper'}`}
                 />
-                <time dateTime={e.date} className="font-monopress text-[10px] uppercase tracking-[0.18em] text-oxblood">
+                <time dateTime={e.date} className="font-monopress text-xs uppercase tracking-[0.08em] text-oxblood">
                   {formatDate(e.date)}
                 </time>
                 <h2 className="mt-1 font-display text-lg font-black uppercase leading-tight tracking-[-0.01em] sm:text-xl">
@@ -76,11 +76,11 @@ const ChangelogPage = () => {
                 <div key={c.subject} className="py-3.5">
                   <dt className="flex flex-wrap items-baseline justify-between gap-2">
                     <span className="font-display text-sm font-bold uppercase tracking-[0.02em]">{c.subject}</span>
-                    <time dateTime={c.date} className="font-monopress text-[9px] uppercase tracking-[0.16em] text-ink-mute">
+                    <time dateTime={c.date} className="font-monopress text-xs uppercase tracking-[0.08em] text-ink-mute">
                       {formatDate(c.date)}
                     </time>
                   </dt>
-                  <dd className="mt-1.5 font-editorial text-[14.5px] leading-relaxed text-ink-mute">{c.note}</dd>
+                  <dd className="mt-1.5 font-editorial text-[15px] leading-relaxed text-ink-mute">{c.note}</dd>
                 </div>
               ))}
             </dl>
@@ -89,7 +89,7 @@ const ChangelogPage = () => {
           <div className="mt-14">
             <Link
               to="/"
-              className="inline-flex items-center gap-2 font-monopress text-[11px] uppercase tracking-[0.16em] text-ink hover:text-oxblood"
+              className="inline-flex items-center gap-2 font-monopress text-xs uppercase tracking-[0.08em] text-ink hover:text-oxblood"
             >
               <ArrowLeft size={14} /> Back to the front page
             </Link>

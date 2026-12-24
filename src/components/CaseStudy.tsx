@@ -26,7 +26,7 @@ const Prose = ({ paragraphs }: { paragraphs: string[] }) => (
 const CaseStudy = ({ study, preview }: { study: CaseStudyData; preview: boolean }) => (
   <div className="mt-14">
     {preview && !study.published && (
-      <p className="mb-8 border-2 border-dashed border-oxblood px-4 py-3 font-monopress text-[10px] uppercase tracking-[0.16em] text-oxblood">
+      <p className="mb-8 border-2 border-dashed border-oxblood px-4 py-3 font-monopress text-xs uppercase tracking-[0.08em] text-oxblood">
         Draft case study — only visible with ?preview. Set <code>published: true</code> in src/data/caseStudies.ts to go live.
       </p>
     )}
@@ -34,11 +34,11 @@ const CaseStudy = ({ study, preview }: { study: CaseStudyData; preview: boolean 
     {/* Byline strip */}
     <dl className="grid gap-px border-y-4 border-double border-ink bg-ink/20 sm:grid-cols-[1.6fr_1fr]">
       <div className="bg-paper py-3 sm:pr-5">
-        <dt className="font-monopress text-[9px] uppercase tracking-[0.2em] text-ink-mute">My role</dt>
+        <dt className="font-monopress text-xs uppercase tracking-[0.08em] text-ink-mute">My role</dt>
         <dd className="mt-1 font-editorial text-[15px] text-ink">{study.role}</dd>
       </div>
       <div className="bg-paper py-3 sm:pl-5">
-        <dt className="font-monopress text-[9px] uppercase tracking-[0.2em] text-ink-mute">Built for</dt>
+        <dt className="font-monopress text-xs uppercase tracking-[0.08em] text-ink-mute">Built for</dt>
         <dd className="mt-1 font-editorial text-[15px] text-ink">{study.context}</dd>
       </div>
     </dl>
@@ -60,11 +60,11 @@ const CaseStudy = ({ study, preview }: { study: CaseStudyData; preview: boolean 
         {study.flow.map((step, i) => (
           <Fragment key={step.label}>
             <li className="flex-1 border-2 border-ink bg-paper-bright p-3">
-              <span className="font-monopress text-[9px] uppercase tracking-[0.16em] text-oxblood">
+              <span className="font-monopress text-xs uppercase tracking-[0.08em] text-oxblood">
                 {String(i + 1).padStart(2, '0')}
               </span>
               <span className="mt-1 block font-display text-sm font-black uppercase leading-tight">{step.label}</span>
-              <span className="mt-1 block font-editorial text-[13px] italic leading-snug text-ink-mute">{step.detail}</span>
+              <span className="mt-1 block font-editorial text-[15px] italic leading-snug text-ink-mute">{step.detail}</span>
             </li>
             {i < study.flow.length - 1 && (
               <li aria-hidden="true" className="flex justify-center text-ink-mute">
@@ -94,11 +94,11 @@ const CaseStudy = ({ study, preview }: { study: CaseStudyData; preview: boolean 
           {study.lessons.map((l) => (
             <div key={l.broke} className="grid gap-2 py-4 sm:grid-cols-2 sm:gap-8">
               <p className="font-editorial text-[15px] leading-relaxed text-ink">
-                <span className="mr-2 font-monopress text-[9px] uppercase tracking-[0.16em] text-oxblood">Broke</span>
+                <span className="mr-2 font-monopress text-xs uppercase tracking-[0.08em] text-oxblood">Broke</span>
                 {renderInline(l.broke)}
               </p>
               <p className="font-editorial text-[15px] leading-relaxed text-ink-mute">
-                <span className="mr-2 font-monopress text-[9px] uppercase tracking-[0.16em] text-ink">Fixed</span>
+                <span className="mr-2 font-monopress text-xs uppercase tracking-[0.08em] text-ink">Fixed</span>
                 {renderInline(l.fix)}
               </p>
             </div>
@@ -116,16 +116,16 @@ const CaseStudy = ({ study, preview }: { study: CaseStudyData; preview: boolean 
           }`}
         >
           <div className="font-display text-3xl font-black tracking-[-0.02em] sm:text-4xl">{f.value}</div>
-          <div className="mt-1.5 font-monopress text-[9px] uppercase tracking-[0.14em] text-ink-mute">{f.label}</div>
+          <div className="mt-1.5 font-monopress text-xs uppercase tracking-[0.08em] text-ink-mute">{f.label}</div>
         </div>
       ))}
     </section>
 
     <section className="mt-10">
-      <span className="font-monopress text-[9px] uppercase tracking-[0.2em] text-ink-mute">Known limits — stated plainly</span>
+      <span className="font-monopress text-xs uppercase tracking-[0.08em] text-ink-mute">Known limits — stated plainly</span>
       <ul className="mt-3 space-y-2">
         {study.limits.map((l) => (
-          <li key={l} className="flex gap-2.5 font-editorial text-[14.5px] leading-snug text-ink-mute">
+          <li key={l} className="flex gap-2.5 font-editorial text-[15px] leading-snug text-ink-mute">
             <span className="mt-2 h-1 w-1 flex-shrink-0 bg-oxblood" />
             <span>{renderInline(l)}</span>
           </li>

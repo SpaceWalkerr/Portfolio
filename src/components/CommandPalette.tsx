@@ -5,11 +5,9 @@ import { Command } from 'cmdk';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Home,
-  BarChart3,
   User,
   Wrench,
   Briefcase,
-  GraduationCap,
   Newspaper,
   ShoppingBag,
   Award,
@@ -25,7 +23,6 @@ import {
   Printer,
   BookOpen,
   PenLine,
-  Feather,
 } from 'lucide-react';
 import MediumIcon from './ui/medium-icon';
 import type { Theme } from '../App';
@@ -34,6 +31,7 @@ import { posts } from '../data/posts';
 import { sections as siteSections, PROFILES, type SectionId } from '../data/site';
 import { OPEN_COMMAND_PALETTE } from '../lib/commandPalette';
 import { useSectionNav } from '../hooks/useSectionNav';
+import { useDialog } from '../hooks/useDialog';
 
 interface CommandPaletteProps {
   theme: Theme;
@@ -44,18 +42,14 @@ interface CommandPaletteProps {
 
 const sectionIcons: Record<SectionId, typeof Home> = {
   home: Home,
-  about: User,
-  book: BookOpen,
-  dev: PenLine,
-  medium: Feather,
-  guides: ShoppingBag,
-  github: BarChart3,
-  skills: Wrench,
-  experience: Briefcase,
-  education: GraduationCap,
+  work: Newspaper,
   projects: Newspaper,
+  experience: Briefcase,
+  book: BookOpen,
+  writing: PenLine,
+  about: User,
   certifications: Award,
-  blog: FileText,
+  guides: ShoppingBag,
   contact: Mail,
 };
 
@@ -71,14 +65,13 @@ const CommandPalette = ({ theme, onSetTheme, defaultOpen = false }: CommandPalet
   const [open, setOpen] = useState(defaultOpen);
   const navigate = useNavigate();
   const goToSection = useSectionNav();
+  const panelRef = useDialog(open, () => setOpen(false));
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
         setOpen((o) => !o);
-      } else if (e.key === 'Escape') {
-        setOpen(false);
       }
     };
     const onOpen = () => setOpen(true);
@@ -89,16 +82,6 @@ const CommandPalette = ({ theme, onSetTheme, defaultOpen = false }: CommandPalet
       window.removeEventListener(OPEN_COMMAND_PALETTE, onOpen);
     };
   }, []);
-
-  // Lock body scroll while open
-  useEffect(() => {
-    if (!open) return;
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    return () => {
-      document.body.style.overflow = prev;
-    };
-  }, [open]);
 
   const run = useCallback((fn: () => void) => {
     setOpen(false);
@@ -120,6 +103,10 @@ const CommandPalette = ({ theme, onSetTheme, defaultOpen = false }: CommandPalet
           onClick={() => setOpen(false)}
         >
           <motion.div
+            ref={panelRef}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Search the paper"
             initial={{ opacity: 0, y: -12, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -12, scale: 0.98 }}
@@ -129,16 +116,15 @@ const CommandPalette = ({ theme, onSetTheme, defaultOpen = false }: CommandPalet
           >
             <Command
               label="Command palette"
-              className="[&_[cmdk-group-heading]]:px-4 [&_[cmdk-group-heading]]:py-2 [&_[cmdk-group-heading]]:font-monopress [&_[cmdk-group-heading]]:text-[9px] [&_[cmdk-group-heading]]:uppercase [&_[cmdk-group-heading]]:tracking-[0.2em] [&_[cmdk-group-heading]]:text-ink-mute"
+              className="[&_[cmdk-group-heading]]:px-4 [&_[cmdk-group-heading]]:py-2 [&_[cmdk-group-heading]]:font-monopress [&_[cmdk-group-heading]]:text-xs [&_[cmdk-group-heading]]:uppercase [&_[cmdk-group-heading]]:tracking-[0.08em] [&_[cmdk-group-heading]]:text-ink-mute"
             >
               <div className="flex items-center gap-2 border-b-2 border-double border-ink px-4">
-                <span className="font-editorial text-sm italic text-ink-mute">The Index</span>
+                <span className="hidden shrink-0 pr-1 font-editorial text-base italic text-ink-mute sm:block">The Index</span>
                 <Command.Input
-                  autoFocus
                   placeholder="Jump to a section, project, or article…"
-                  className="w-full bg-transparent py-3.5 font-monopress text-[12px] uppercase tracking-[0.1em] text-ink placeholder:text-ink-faint placeholder:normal-case focus:outline-none"
+                  className="w-full bg-transparent py-3.5 font-editorial text-base text-ink placeholder:text-ink-faint focus:outline-none"
                 />
-                <kbd className="hidden shrink-0 border border-ink/30 px-1.5 py-0.5 font-monopress text-[9px] text-ink-mute sm:block">
+                <kbd className="hidden shrink-0 border border-ink/30 px-1.5 py-0.5 font-monopress text-xs text-ink-mute sm:block">
                   ESC
                 </kbd>
               </div>
@@ -163,7 +149,7 @@ const CommandPalette = ({ theme, onSetTheme, defaultOpen = false }: CommandPalet
                       <Icon size={14} />
                       {label}
                       {theme === key && (
-                        <span className="ml-auto font-monopress text-[9px] uppercase tracking-[0.14em] text-oxblood">
+                        <span className="ml-auto font-monopress text-xs uppercase tracking-[0.08em] text-oxblood">
                           Current
                         </span>
                       )}
@@ -180,7 +166,7 @@ const CommandPalette = ({ theme, onSetTheme, defaultOpen = false }: CommandPalet
                     >
                       <Newspaper size={14} />
                       <span className="truncate">{p.name}</span>
-                      <span className="ml-auto shrink-0 font-monopress text-[9px] uppercase tracking-[0.14em] text-ink-faint">
+                      <span className="ml-auto shrink-0 font-monopress text-xs uppercase tracking-[0.08em] text-ink-faint">
                         {p.category}
                       </span>
                     </Item>
@@ -252,7 +238,7 @@ const CommandPalette = ({ theme, onSetTheme, defaultOpen = false }: CommandPalet
                 </Command.Group>
               </Command.List>
 
-              <div className="flex items-center justify-between border-t border-ink/20 px-4 py-2 font-monopress text-[9px] uppercase tracking-[0.14em] text-ink-faint">
+              <div className="flex items-center justify-between border-t border-ink/20 px-4 py-2 font-monopress text-xs uppercase tracking-[0.08em] text-ink-faint">
                 <span className="flex items-center gap-1.5">
                   <CornerDownLeft size={11} /> Select
                 </span>
@@ -280,7 +266,7 @@ const Item = ({
   <Command.Item
     value={value}
     onSelect={onSelect}
-    className="mx-2 flex cursor-pointer items-center gap-3 px-2 py-2.5 font-monopress text-[11px] uppercase tracking-[0.1em] text-ink-mute transition-colors data-[selected=true]:bg-ink data-[selected=true]:text-paper"
+    className="mx-2 flex cursor-pointer items-center gap-3 px-2 py-2.5 font-monopress text-xs uppercase tracking-[0.1em] text-ink-mute transition-colors data-[selected=true]:bg-ink data-[selected=true]:text-paper"
   >
     {children}
   </Command.Item>

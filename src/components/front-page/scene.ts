@@ -398,6 +398,8 @@ export class NewsTable {
   private quality = 1;
   private slow = 0;
   private busyUntil = 0;
+  /** A press that came while a paper was still in the air. The next one is thrown when it lands. */
+  private again = false;
   private skip = false;
   private readonly cleanups: (() => void)[] = [];
 
@@ -579,7 +581,11 @@ export class NewsTable {
   /** Throws the next newspaper onto the pile. */
   next() {
     const top = this.top;
-    if (!top || (!top.settled && !this.o.reducedMotion)) return;
+    if (!top) return;
+    if (!top.settled && !this.o.reducedMotion) {
+      this.again = true;
+      return;
+    }
     const n = this.o.editions.length;
     this.index = (this.index + 1) % n;
     const fresh = this.papers.find((p) => p.order === 0);
@@ -619,6 +625,10 @@ export class NewsTable {
     const loop = (now: number) => {
       if (!this.running) return;
       this.raf = requestAnimationFrame(loop);
+      if (this.again && this.top?.settled) {
+        this.again = false;
+        this.next();
+      }
       const busy = now < this.busyUntil || !this.top?.settled || this.top.alive < 1.2;
       // At rest only the film moves, and that is 24 frames a second
       this.skip = !busy && !this.skip;
@@ -651,6 +661,7 @@ export class NewsTable {
 
   private stop() {
     this.running = false;
+    this.again = false;
     cancelAnimationFrame(this.raf);
     this.papers.forEach((p) => p.pause());
   }

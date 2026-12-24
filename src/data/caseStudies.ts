@@ -309,7 +309,7 @@ export const caseStudies: Record<string, CaseStudy> = {
   'whiteboard-ai': {
     published: true,
     role: 'Solo — product spec, architecture and every phase’s review; built with Claude Code under written engineering rules and a plan-then-approve loop',
-    context: 'Personal product build · Sep–Oct 2026 · 14 commits across 13 phases',
+    context: 'Personal product build · Sep–Dec 2026 · built, not launched yet',
     thesis: 'Every guarantee has a sentence and a test that tries to break it: “Saved” means committed, a viewer cannot write, a candidate cannot see the notes, and the server cannot read a private board.',
     problem: [
       'System-design interviews are practised on tools that were never built for them. A generic whiteboard has no idea that a box labelled “Postgres” is a single point of failure, so feedback depends on finding a human who will read your diagram closely. Interviewers running a live round juggle a canvas, a timer, a question and private notes in four different places.',
@@ -327,6 +327,10 @@ export const caseStudies: Record<string, CaseStudy> = {
       { label: 'Rules → Claude', detail: 'typed graph, then validated findings' },
     ],
     decisions: [
+      {
+        title: 'Break it on purpose',
+        body: 'Any part of a drawing can be taken offline. The outage engine reads only what is drawn — the kinds of parts, their roles and the arrows — and works out what stops, what runs under strain and what would help, without inventing latency or traffic. Which parts are offline lives in the board document, so it syncs, survives a reload and is kept in the interview replay. The homepage runs the same code, so it cannot promise something the product does not do.',
+      },
       {
         title: 'Own the sync server',
         body: 'Rooms, backpressure, persistence and revocation are the product, so I wrote them: 8 MB message cap with token buckets, slow-consumer close, awareness bound to the connection that claimed it, and a 5-minute room ticket carried in the WebSocket subprotocol — never the URL — and re-checked against the database on every upgrade.',
@@ -386,9 +390,10 @@ export const caseStudies: Record<string, CaseStudy> = {
       { value: '3 ms', label: 'p50 edit propagation, 50 editors (p95 9)' },
       { value: '2,000', label: 'sockets, 0 dropped, p95 8 ms (2 instances)' },
       { value: '200/200', label: 'acknowledged edits kept after kill -9' },
-      { value: '720+', label: 'unit and integration tests, plus 24 E2E' },
+      { value: '920+', label: 'automated tests passing, plus 23 in the browser' },
     ],
     limits: [
+      'The December redesign and the outage drills are not in the public repository yet; it still shows the October build. In the latest test run, 18 test files that need a live database or Redis were not run, and the browser tests used a stand-in server.',
       'Not deployed: it runs locally against a dev Supabase project, so there is no live demo. Load numbers come from one Mac with the database 76 ms away and have not been re-measured on Render staging.',
       'Razorpay checkout has been tested with a scripted provider and a mocked browser flow, not yet against real Razorpay test mode. Tax invoicing needs an accountant’s sign-off before launch.',
       'The AI review eval — 15 fixture boards with 16 planted flaws, with a 12/15 pass bar — is written and graded deterministically but has not been run against a real API key, so the prompt’s catch rate is unmeasured.',

@@ -78,7 +78,7 @@ const BookPage = ({ b }: { b: Book }) => {
         <div className="relative mx-auto w-full max-w-5xl px-5 pb-24 pt-28 sm:px-8 sm:pt-32 lg:px-12">
           <nav
             aria-label="Breadcrumb"
-            className="mb-8 flex flex-wrap items-center gap-2 font-monopress text-[10px] uppercase tracking-[0.18em] text-ink-mute"
+            className="mb-8 flex flex-wrap items-center gap-2 font-monopress text-xs uppercase tracking-[0.08em] text-ink-mute"
           >
             <Link to="/" className="hover:text-oxblood">
               Home
@@ -92,7 +92,7 @@ const BookPage = ({ b }: { b: Book }) => {
           </nav>
 
           <div className="border-t-4 border-double border-ink" />
-          <div className="flex items-baseline justify-between gap-4 py-2.5 font-monopress text-[10px] uppercase tracking-[0.24em] text-ink-mute">
+          <div className="flex items-baseline justify-between gap-4 py-2.5 font-monopress text-xs uppercase tracking-[0.08em] text-ink-mute">
             <span className="text-oxblood">Book Review</span>
             <span>{b.genre}</span>
           </div>
@@ -112,16 +112,21 @@ const BookPage = ({ b }: { b: Book }) => {
               />
             </figure>
 
-            <div>
+            <div className="[container-type:inline-size]">
               <h1 className="font-display font-black uppercase leading-[0.85] tracking-[-0.03em]">
-                <span className="block text-[13vw] sm:text-[88px] lg:text-[6.3vw] xl:text-[88px]">
+                {/* A one-word title can't wrap, so it is sized to its column */}
+                <span
+                  className={`block ${
+                    b.title.includes(' ') ? 'text-[13vw] sm:text-[88px] lg:text-[6.3vw] xl:text-[88px]' : 'text-[min(88px,13cqw)]'
+                  }`}
+                >
                   <TitleArt b={b} />
                 </span>
                 <span className="mt-4 block max-w-xl font-editorial text-lg font-normal normal-case italic leading-snug tracking-normal text-ink-mute sm:text-xl">
                   {b.subtitle}
                 </span>
               </h1>
-              <p className="mt-3 font-monopress text-[11px] uppercase tracking-[0.18em] text-ink-mute">
+              <p className="mt-3 font-monopress text-xs uppercase tracking-[0.08em] text-ink-mute">
                 By{' '}
                 <Link
                   to="/books"
@@ -148,7 +153,7 @@ const BookPage = ({ b }: { b: Book }) => {
                     href={b.buyUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 bg-ink px-6 py-3.5 font-monopress text-[11px] uppercase tracking-[0.18em] text-paper transition-colors hover:bg-oxblood"
+                    className="inline-flex items-center gap-2 bg-ink px-6 py-3.5 font-monopress text-xs uppercase tracking-[0.08em] text-paper transition-colors hover:bg-oxblood"
                   >
                     Kindle on Amazon <ArrowUpRight size={14} />
                   </a>
@@ -159,7 +164,7 @@ const BookPage = ({ b }: { b: Book }) => {
                     href={e.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 border border-ink px-5 py-3.5 font-monopress text-[11px] uppercase tracking-[0.18em] text-ink transition-colors hover:bg-ink hover:text-paper"
+                    className="inline-flex items-center gap-2 border border-ink px-5 py-3.5 font-monopress text-xs uppercase tracking-[0.08em] text-ink transition-colors hover:bg-ink hover:text-paper"
                   >
                     {e.label} <ArrowUpRight size={14} />
                   </a>
@@ -176,7 +181,7 @@ const BookPage = ({ b }: { b: Book }) => {
               <ol className="mt-4 divide-y divide-ink/15 border-b border-ink/30">
                 {b.learn.map((item, i) => (
                   <li key={item} className="flex items-baseline gap-4 py-3">
-                    <span className="font-monopress text-[10px] text-oxblood">{String(i + 1).padStart(2, '0')}</span>
+                    <span className="font-monopress text-xs text-oxblood">{String(i + 1).padStart(2, '0')}</span>
                     <span className="font-editorial text-[15.5px] leading-snug">{item}</span>
                   </li>
                 ))}
@@ -196,7 +201,7 @@ const BookPage = ({ b }: { b: Book }) => {
             </h2>
             <table className="mt-4 w-full border-collapse text-left">
               <thead>
-                <tr className="font-monopress text-[9.5px] uppercase tracking-[0.16em] text-ink-mute">
+                <tr className="font-monopress text-xs uppercase tracking-[0.08em] text-ink-mute">
                   <th className="py-2 pr-4 font-normal">Format</th>
                   <th className="py-2 pr-4 font-normal">ISBN / ASIN</th>
                   <th className="hidden py-2 pr-4 font-normal sm:table-cell">Pages</th>
@@ -216,7 +221,7 @@ const BookPage = ({ b }: { b: Book }) => {
                         {e.label}
                       </a>
                     </td>
-                    <td className="py-3 pr-4 font-monopress text-[11px] tracking-[0.04em]">
+                    <td className="py-3 pr-4 font-monopress text-xs tracking-[0.04em]">
                       {e.isbn ? `ISBN ${formatIsbn(e.isbn)}` : e.asin ? `ASIN ${e.asin}` : '—'}
                     </td>
                     <td className="hidden py-3 pr-4 sm:table-cell">{e.pages ?? '—'}</td>
@@ -233,7 +238,7 @@ const BookPage = ({ b }: { b: Book }) => {
                 ))}
               </tbody>
             </table>
-            <p className="mt-3 font-editorial text-[13.5px] italic text-ink-mute">
+            <p className="mt-3 font-editorial text-[15px] italic text-ink-mute">
               Written by {b.author}. Published on Amazon as a{' '}
               {allEditions
                 .map((e) => (e.format === 'EBook' ? e.label : e.label.toLowerCase()))
@@ -301,10 +306,10 @@ const BookPage = ({ b }: { b: Book }) => {
                         <span className="block font-display text-xl font-black uppercase leading-none tracking-[-0.01em] group-hover:text-oxblood">
                           {o.title}
                         </span>
-                        <span className="mt-1.5 block font-editorial text-[14px] italic text-ink-mute">
+                        <span className="mt-1.5 block font-editorial text-[15px] italic text-ink-mute">
                           {o.subtitle}
                         </span>
-                        <span className="mt-2 block font-monopress text-[10px] uppercase tracking-[0.16em] text-ink-mute">
+                        <span className="mt-2 block font-monopress text-xs uppercase tracking-[0.08em] text-ink-mute">
                           {o.genre}
                         </span>
                       </span>
@@ -318,7 +323,7 @@ const BookPage = ({ b }: { b: Book }) => {
           <div className="mt-14">
             <Link
               to="/"
-              className="inline-flex items-center gap-2 font-monopress text-[11px] uppercase tracking-[0.16em] text-ink hover:text-oxblood"
+              className="inline-flex items-center gap-2 font-monopress text-xs uppercase tracking-[0.08em] text-ink hover:text-oxblood"
             >
               <ArrowLeft size={14} /> Back to the front page
             </Link>

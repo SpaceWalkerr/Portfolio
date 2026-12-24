@@ -35,11 +35,12 @@ export const ResumeModal = ({ isOpen, onClose }: ResumeModalProps) => {
 
           <motion.div
             ref={dialogRef}
-            initial={{ opacity: 0, scale: 0.95, y: 30 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.95, y: 30 }}
+            // Centred here, not with translate classes: the animation's own transform would replace them
+            initial={{ opacity: 0, scale: 0.95, x: '-50%', y: '-42%' }}
+            animate={{ opacity: 1, scale: 1, x: '-50%', y: '-50%' }}
+            exit={{ opacity: 0, scale: 0.95, x: '-50%', y: '-42%' }}
             transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-            className="fixed left-1/2 top-1/2 z-[60] w-[92%] max-w-2xl -translate-x-1/2 -translate-y-1/2"
+            className="fixed left-1/2 top-1/2 z-[60] w-[92%] max-w-2xl"
             role="dialog"
             aria-modal="true"
             aria-label="View résumé"
@@ -72,17 +73,17 @@ export const ResumeModal = ({ isOpen, onClose }: ResumeModalProps) => {
                   >
                     <div className="mb-4 flex items-center justify-between">
                       <FileText size={22} />
-                      <span className="border border-current px-2.5 py-1 font-monopress text-[10px] uppercase tracking-[0.1em]">
+                      <span className="border border-current px-2.5 py-1 font-monopress text-xs uppercase tracking-[0.1em]">
                         {r.badge}
                       </span>
                     </div>
                     <h4 className="mb-2 font-display text-base font-bold uppercase tracking-[-0.01em]">
                       {r.title}
                     </h4>
-                    <p className="mb-4 flex-grow font-editorial text-[13.5px] leading-snug text-ink-mute group-hover:text-paper/75">
+                    <p className="mb-4 flex-grow font-editorial text-[15px] leading-snug text-ink-mute group-hover:text-paper/75">
                       {r.description}
                     </p>
-                    <span className="inline-flex items-center gap-1.5 font-monopress text-[10px] uppercase tracking-[0.12em]">
+                    <span className="inline-flex items-center gap-1.5 font-monopress text-xs uppercase tracking-[0.08em]">
                       View PDF
                       <ExternalLink size={13} />
                     </span>

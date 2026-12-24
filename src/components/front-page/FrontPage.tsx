@@ -108,10 +108,10 @@ const FrontPage = () => {
     };
   }, []);
 
-  const toProjects = (e: React.MouseEvent) => {
+  const toWork = (e: React.MouseEvent) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey) return;
     e.preventDefault();
-    goToSection('projects');
+    goToSection('work');
   };
 
   return (
@@ -126,7 +126,7 @@ const FrontPage = () => {
         <div className="fp-side fp-pitch">
           <p className="fp-lead">I build web apps, online stores and AI chatbots for small businesses.</p>
           <div className="fp-actions">
-            <a href="#projects" onClick={toProjects} className="fp-button">
+            <a href="#work" onClick={toWork} className="fp-button">
               See the work
             </a>
           </div>

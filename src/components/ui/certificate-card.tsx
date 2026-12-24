@@ -78,22 +78,22 @@ export const CertificateCard = ({ certificate, index, onSelect }: CertificateCar
         className={`mt-0.5 shrink-0 transition-colors ${certificate.url ? 'text-ink-mute group-hover:text-oxblood' : 'text-ink-faint'}`}
       />
       <div className="min-w-0 flex-1">
-        <h4 className="font-display text-[12.5px] font-bold uppercase leading-[1.15] tracking-[-0.005em] text-ink group-hover:text-oxblood">
+        <h4 className="font-display text-[15px] font-bold uppercase leading-[1.15] tracking-[-0.005em] text-ink group-hover:text-oxblood">
           {certificate.title}
         </h4>
         <div className="mt-1 flex items-baseline gap-2">
           <span className="min-w-0 truncate font-editorial text-[12px] italic text-ink-mute">{certificate.platform}</span>
-          <span className="ml-auto shrink-0 font-monopress text-[9px] uppercase tracking-[0.1em] text-ink-faint">
+          <span className="ml-auto shrink-0 font-monopress text-xs uppercase tracking-[0.1em] text-ink-faint">
             {certificate.year}
           </span>
         </div>
         {(certificate.score || certificate.category) && (
           <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
-            <span className={`px-1.5 py-px font-monopress text-[7.5px] uppercase tracking-[0.12em] ${catColor}`}>
+            <span className={`px-1.5 py-px font-monopress text-xs uppercase tracking-[0.08em] ${catColor}`}>
               {certificate.category}
             </span>
             {certificate.score && (
-              <span className="font-monopress text-[8.5px] uppercase tracking-[0.08em] text-oxblood">{certificate.score}</span>
+              <span className="font-monopress text-xs uppercase tracking-[0.08em] text-oxblood">{certificate.score}</span>
             )}
           </div>
         )}
